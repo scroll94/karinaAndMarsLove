@@ -1,585 +1,256 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Карина Бахтигареева</title>
-    <!-- АВАРИЙНЫЙ CSS если основной не загрузится -->
-    <style>
-        /* БАЗОВЫЕ СТИЛИ ГАРАНТИРОВАННО */
-        * { 
-            margin: 0; 
-            padding: 0; 
-            box-sizing: border-box; 
-        }
-        html, body {
-            overflow-x: hidden;
-            width: 100%;
-            position: relative;
-        }
-        body { 
-            font-family: 'Inter', sans-serif; 
-            background-color: #0f172a; 
-            color: #f8fafc; 
-            line-height: 1.6;
-            min-height: 100vh;
-            overflow-y: auto;
-        }
-        .section { 
-            padding: 100px 5% 60px;
-            min-height: 100vh;
-            position: relative;
-            overflow: visible;
-        }
-        .container { 
-            max-width: 1200px; 
-            margin: 0 auto; 
-            width: 100%;
-            position: relative;
-        }
-        h1, h2, h3 { font-family: 'Playfair Display', serif; }
-        .highlight { color: #8b5cf6; }
-    </style>
-    <!-- Основной CSS с версией -->
-    <link rel="stylesheet" href="style.css?v=5.0">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Билетики для Кариночки 💗</title>
+<meta name="description" content="Морфология животных: 76 билетов — карточки, казино билетов и статистика. Для Кариночки от Марселя.">
+<meta name="theme-color" content="#ff8fb8">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💗</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Marck+Script&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Навигация -->
-    <nav class="navbar">
-        <div class="logo">Карина Б.</div>
-        <div class="nav-links">
-            <a href="#hero" class="nav-link active">Главная</a>
-            <a href="#about" class="nav-link">Обо мне</a>
-            <a href="#hobbies" class="nav-link">Хобби</a>
-            <a href="#family" class="nav-link">Семья</a>
-            <a href="#study" class="nav-link">Учёба</a>
-            <a href="#games" class="nav-link">Игры</a>
-            <a href="#dreams" class="nav-link">Мечты</a>
-        </div>
-        <div class="menu-toggle">
-            <i class="fas fa-bars"></i>
-        </div>
-    </nav>
 
-    <!-- Главная секция -->
-    <section id="hero" class="section hero-section">
-        <div class="container">
-            <div class="hero-content">
-                <div class="hero-text">
-                    <h1 class="hero-title">Карина <span class="highlight">Бахтигареева</span></h1>
-                    <p class="hero-subtitle">17 лет • Стану врачом • Мейнер Нами</p>
-                    
-                    <div class="hero-description">
-                        <p><strong>Ну, днем я обычная девочка, живущая обычной школьной жизнью, но кое-что обо мне не знает никто…</strong></p>
-                        <p>Каждую ночь, ровно в три часа, я просыпаюсь от одного и того же звука — тихого постукивания в окно. И вижу там не ворона, а тень, которая повторяет мои движения. Вчера она мне помахала. И я, кажется, помахала в ответ.</p>
-                        <p class="secret">(Из комплексов у меня только Гольджи)</p>
-                    </div>
-                    
-                    <div class="hero-stats">
-                        <div class="stat">
-                            <div class="stat-icon">
-                                <i class="fas fa-user-md"></i>
-                            </div>
-                            <div class="stat-content">
-                                <div class="stat-number">Будущий врач</div>
-                                <div class="stat-label">Медицинский университет</div>
-                            </div>
-                        </div>
-                        <div class="stat">
-                            <div class="stat-icon">
-                                <i class="fas fa-gamepad"></i>
-                            </div>
-                            <div class="stat-content">
-                                <div class="stat-number">Мейнер Нами</div>
-                                <div class="stat-label">Wild Rift</div>
-                            </div>
-                        </div>
-                        <div class="stat">
-                            <div class="stat-icon">
-                                <i class="fas fa-trophy"></i>
-                            </div>
-                            <div class="stat-content">
-                                <div class="stat-number">Участник турниров</div>
-                                <div class="stat-label">Победитель</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="hero-image">
-                    <div class="image-frame">
-                        <div class="image-placeholder">
-                            <div class="avatar-circle">
-                                <i class="fas fa-user-md"></i>
-                            </div>
-                            <div class="image-text">
-                                <h3>Карина Бахтигареева</h3>
-                                <p>Будущий врач</p>
-                                <small>Уфа, Россия</small>
-                            </div>
-                            <div class="image-tags">
-                                <span class="tag"><i class="fas fa-heartbeat"></i> Медицина</span>
-                                <span class="tag"><i class="fas fa-gamepad"></i> Геймер</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<div class="bg" aria-hidden="true">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div id="floaters"></div>
+</div>
 
-    <!-- Обо мне -->
-    <section id="about" class="section">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Обо <span class="highlight">мне</span></h2>
-                <p class="section-subtitle">Кто я и что для меня важно</p>
-            </div>
-            
-            <div class="about-content">
-                <div class="about-text">
-                    <p>Я — Карина, учусь в 11 классе в Уфе. Моя главная цель — стать врачом и помогать людям. С детства меня интересовало, как устроен человеческий организм, и сейчас я усиленно готовлюсь к поступлению в медицинский университет.</p>
-                    
-                    <p>Помимо учёбы, у меня есть страсть — игры. Особенно Wild Rift, где я уже более 5 лет играю за Нами. Игры для меня не просто развлечение, а способ развивать стратегическое мышление, работать в команде и достигать целей.</p>
-                    
-                    <div class="about-quote">
-                        <i class="fas fa-quote-left"></i>
-                        <p>"Врач лечит тело, а игры развивают разум. Я хочу совмещать и то, и другое."</p>
-                        <i class="fas fa-quote-right"></i>
-                    </div>
-                    
-                    <p>Я считаю, что жизнь должна быть разнообразной: серьёзная учёба для будущей профессии, игры для развития навыков, путешествия для расширения кругозора и, конечно, сладости для хорошего настроения!</p>
-                </div>
-                
-                <div class="about-facts">
-                    <div class="fact">
-                        <div class="fact-number">17</div>
-                        <div class="fact-text">лет</div>
-                    </div>
-                    <div class="fact">
-                        <div class="fact-number">11</div>
-                        <div class="fact-text">класс</div>
-                    </div>
-                    <div class="fact">
-                        <div class="fact-number">2</div>
-                        <div class="fact-text">любимых предмета</div>
-                    </div>
-                    <div class="fact">
-                        <div class="fact-number">5+</div>
-                        <div class="fact-text">лет в играх</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<header class="top">
+  <a class="brand" href="#home" data-go="home"><span class="brand-heart">💗</span><span class="brand-text">Билетики <i>для Кариночки</i></span></a>
+  <nav class="nav" id="nav">
+    <button data-go="home" class="nav-btn"><span>🏠</span><b>Главная</b></button>
+    <button data-go="cards" class="nav-btn"><span>🃏</span><b>Карточки</b></button>
+    <button data-go="casino" class="nav-btn"><span>🎰</span><b>Казино</b></button>
+    <button data-go="list" class="nav-btn"><span>📚</span><b>Все билеты</b></button>
+    <button data-go="stats" class="nav-btn"><span>📊</span><b>Статистика</b></button>
+  </nav>
+  <button class="sound-btn" id="soundBtn" title="Звук">🔊</button>
+</header>
 
-    <!-- Хобби -->
-    <section id="hobbies" class="section">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Мои <span class="highlight">хобби</span></h2>
-                <p class="section-subtitle">Что делает мою жизнь интереснее</p>
-            </div>
-            
-            <div class="hobbies-grid">
-                <div class="hobby-card hobby-sweets">
-                    <div class="hobby-content">
-                        <div class="hobby-icon">
-                            <i class="fas fa-cookie-bite"></i>
-                        </div>
-                        <h3>Сладкоежка</h3>
-                        <p>Milka, Kinder, Raffaello и торт "Пчёлка" — моя слабость. Особенно после сложной учёбы или интенсивной игры.</p>
-                        <div class="hobby-details">
-                            <span class="detail"><i class="fas fa-star"></i> Любимое: Raffaello</span>
-                            <span class="detail"><i class="fas fa-fire"></i> Энергия для игр</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="hobby-card hobby-games">
-                    <div class="hobby-content">
-                        <div class="hobby-icon">
-                            <i class="fas fa-gamepad"></i>
-                        </div>
-                        <h3>Игромания</h3>
-                        <p>Wild Rift — моя страсть! Провожу часы за стратегиями и командной игрой. Также обожаю сюжетные игры.</p>
-                        <div class="hobby-details">
-                            <span class="detail"><i class="fas fa-water"></i> Мейн: Нами</span>
-                            <span class="detail"><i class="fas fa-trophy"></i> Турнирный опыт</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="hobby-card hobby-series">
-                    <div class="hobby-content">
-                        <div class="hobby-icon">
-                            <i class="fas fa-film"></i>
-                        </div>
-                        <h3>Киноман</h3>
-                        <p>Игра Престолов — лучший сериал! Пересматриваю постоянно. Также нравится Ганнибал — очень жесткий и атмосферный сериал.</p>
-                        <div class="hobby-details">
-                            <span class="detail"><i class="fas fa-crown"></i> GoT фанат</span>
-                            <span class="detail"><i class="fas fa-brain"></i> Психология</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="hobby-card hobby-travel">
-                    <div class="hobby-content">
-                        <div class="hobby-icon">
-                            <i class="fas fa-plane"></i>
-                        </div>
-                        <h3>Путешественница</h3>
-                        <p>Люблю исследовать новые места с семьёй. Мечтаю посмотреть Италию, Японию, Исландию и Грецию.</p>
-                        <div class="hobby-details">
-                            <span class="detail"><i class="fas fa-map"></i> Планы: 4 страны</span>
-                            <span class="detail"><i class="fas fa-camera"></i> Фотографии</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<main>
+<!-- ============ ГЛАВНАЯ ============ -->
+<section class="view" id="view-home">
+  <div class="hero">
+    <div class="hero-badge">для Кариночки от Марселя</div>
+    <h1 class="hero-title">Привет, моя <span class="script">принцесса</span> <span class="beat">💗</span></h1>
+    <p class="hero-sub">Здесь все 76 билетов по морфологии животных с ответами. Учи карточками, крути казино билетов и смотри, как растёт твоя статистика. Ты всё сдашь, я в тебя верю!</p>
+    <div class="love-note" id="loveNote"><span class="ln-text"></span><span class="ln-sign">— твой Марсель</span></div>
+    <div class="home-progress">
+      <div class="hp-row"><span>Ты уже знаешь</span><b id="hpKnown">0 из 76</b></div>
+      <div class="bar"><i id="hpBar"></i></div>
+    </div>
+  </div>
 
-    <!-- Семья -->
-    <section id="family" class="section">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Моя <span class="highlight">семья</span></h2>
-                <p class="section-subtitle">Самые близкие и любимые люди</p>
-            </div>
-            
-            <div class="family-grid">
-                <div class="family-member">
-                    <div class="member-icon">
-                        <i class="fas fa-female"></i>
-                    </div>
-                    <h3>Мама</h3>
-                    <p>Всегда поддерживает и помогает</p>
-                    <div class="member-role">Опорa</div>
-                </div>
-                
-                <div class="family-member">
-                    <div class="member-icon">
-                        <i class="fas fa-male"></i>
-                    </div>
-                    <h3>Папа</h3>
-                    <p>Мудрый советчик и защитник</p>
-                    <div class="member-role">Защита</div>
-                </div>
-                
-                <div class="family-member">
-                    <div class="member-icon">
-                        <i class="fas fa-user"></i>
-                    </div>
-                    <h3>Братик</h3>
-                    <p>Весёлый и активный</p>
-                    <div class="member-role">Энергия</div>
-                </div>
-                
-                <div class="family-member">
-                    <div class="member-icon">
-                        <i class="fas fa-user"></i>
-                    </div>
-                    <h3>Сестрёнка</h3>
-                    <p>Моя маленькая подруга</p>
-                    <div class="member-role">Дружба</div>
-                </div>
-                
-                <div class="family-member">
-                    <div class="member-icon">
-                        <i class="fas fa-cat"></i>
-                    </div>
-                    <h3>Чучя</h3>
-                    <p>Пушистая кошечка</p>
-                    <div class="member-role">Уют</div>
-                </div>
-                
-                <div class="family-member">
-                    <div class="member-icon">
-                        <i class="fas fa-dog"></i>
-                    </div>
-                    <h3>Бетти</h3>
-                    <p>Верная собачка</p>
-                    <div class="member-role">Верность</div>
-                </div>
-            </div>
-        </div>
-    </section>
+  <div class="modes">
+    <button class="mode m1" data-start="seq">
+      <span class="mode-emoji">🃏</span>
+      <b>Карточки по порядку</b>
+      <small>Билет за билетом, с 1 по 76. Нажми на карточку — увидишь ответ.</small>
+      <em class="mode-resume" data-resume="seq"></em>
+    </button>
+    <button class="mode m2" data-start="shuf">
+      <span class="mode-emoji">🔀</span>
+      <b>Карточки вперемешку</b>
+      <small>Случайный порядок — как на настоящем экзамене.</small>
+      <em class="mode-resume" data-resume="shuf"></em>
+    </button>
+    <button class="mode m3" data-go="casino">
+      <span class="mode-emoji">🎰</span>
+      <b>Казино билетов</b>
+      <small>Открой кейс или крути рулетку — каждый раз выпадает новый билет.</small>
+    </button>
+    <button class="mode m4" data-start="hard">
+      <span class="mode-emoji">🥺</span>
+      <b>Только сложные</b>
+      <small>Билеты, где ты нажала «Не знаю» или «Почти».</small>
+      <em id="hardCount"></em>
+    </button>
+  </div>
+</section>
 
-    <!-- Учёба -->
-    <section id="study" class="section">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Моя <span class="highlight">учёба</span></h2>
-                <p class="section-subtitle">11 класс, подготовка к ЕГЭ и мечты</p>
-            </div>
-            
-            <div class="study-content">
-                <div class="subject-card">
-                    <div class="subject-icon">
-                        <i class="fas fa-dna"></i>
-                    </div>
-                    <div class="subject-info">
-                        <h3>Биология</h3>
-                        <p><strong>Профильный предмет</strong>. Изучаю строение организмов, генетику, экологию. Мечтаю связать с этим профессию.</p>
-                        <div class="progress-container">
-                            <div class="progress-label">Уровень знаний</div>
-                            <div class="progress">
-                                <div class="progress-fill" style="width: 90%"></div>
-                            </div>
-                            <div class="progress-percent">90%</div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="subject-card">
-                    <div class="subject-icon">
-                        <i class="fas fa-flask"></i>
-                    </div>
-                    <div class="subject-info">
-                        <h3>Химия</h3>
-                        <p><strong>Любимый предмет</strong>. Реакции, формулы, лабораторные работы — это захватывает! Химия вокруг нас.</p>
-                        <div class="progress-container">
-                            <div class="progress-label">Уровень знаний</div>
-                            <div class="progress">
-                                <div class="progress-fill" style="width: 85%"></div>
-                            </div>
-                            <div class="progress-percent">85%</div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="goal-card">
-                    <h3><i class="fas fa-bullseye"></i> Цель на ЕГЭ</h3>
-                    <p>Хочу набрать высокие баллы по биологии, химии и русскому языку, чтобы поступить в медицинский университет в Уфе. Мечтаю стать врачом и помогать людям.</p>
-                    <div class="goal-timeline">
-                        <div class="timeline-step active">
-                            <div class="step-number">1</div>
-                            <div class="step-text">Подготовка</div>
-                        </div>
-                        <div class="timeline-step">
-                            <div class="step-number">2</div>
-                            <div class="step-text">ЕГЭ</div>
-                        </div>
-                        <div class="timeline-step">
-                            <div class="step-number">3</div>
-                            <div class="step-text">Поступление</div>
-                        </div>
-                        <div class="timeline-step">
-                            <div class="step-number">4</div>
-                            <div class="step-text">Врач</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<!-- ============ КАРТОЧКИ ============ -->
+<section class="view" id="view-cards">
+  <div class="deck-head">
+    <div class="deck-title"><span id="deckEmoji">🃏</span> <b id="deckName">По порядку</b></div>
+    <div class="deck-switch">
+      <button data-start="seq">По порядку</button>
+      <button data-start="shuf">Вперемешку</button>
+      <button data-start="hard">Сложные</button>
+    </div>
+  </div>
+  <div class="deck-progress">
+    <div class="bar big"><i id="deckBar"></i><span class="bar-heart" id="deckHeart">💗</span></div>
+    <div class="deck-count"><b id="deckPos">1</b> / <span id="deckTotal">76</span></div>
+  </div>
+  <div class="pass-chips">
+    <span class="chip c-know">💖 <b id="pKnow">0</b></span>
+    <span class="chip c-almost">🤔 <b id="pAlmost">0</b></span>
+    <span class="chip c-dont">😿 <b id="pDont">0</b></span>
+  </div>
 
-    <!-- Игры -->
-    <section id="games" class="section">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Игровые <span class="highlight">увлечения</span></h2>
-                <p class="section-subtitle">Wild Rift и другие игры</p>
-            </div>
-            
-            <div class="games-content">
-                <!-- Wild Rift карточка -->
-                <div class="wildrift-card">
-                    <div class="wildrift-header">
-                        <div class="wildrift-icon">
-                            <i class="fas fa-water"></i>
-                        </div>
-                        <div class="wildrift-title">
-                            <h3>Wild Rift</h3>
-                            <p>5 лет опыта • Мейнер Нами</p>
-                        </div>
-                    </div>
-                    
-                    <div class="wildrift-body">
-                        <div class="champion-info">
-                            <div class="champion-icon">
-                                <i class="fas fa-fish"></i>
-                            </div>
-                            <div class="champion-details">
-                                <h4>Мой мейн: Нами</h4>
-                                <p>Призывательница приливов • Роль: Поддержка</p>
-                            </div>
-                        </div>
-                        
-                        <div class="wildrift-stats">
-                            <div class="wr-stat">
-                                <div class="wr-stat-number">2222+</div>
-                                <div class="wr-stat-label">сыгранных матчей</div>
-                            </div>
-                            <div class="wr-stat">
-                                <div class="wr-stat-number">2000+</div>
-                                <div class="wr-stat-label">часов в игре</div>
-                            </div>
-                            <div class="wr-stat">
-                                <div class="wr-stat-number">Претендент</div>
-                                <div class="wr-stat-label">текущий ранг</div>
-                            </div>
-                            <div class="wr-stat">
-                                <div class="wr-stat-number">1-е место</div>
-                                <div class="wr-stat-label">в турнире</div>
-                            </div>
-                        </div>
-                        
-                        <div class="wildrift-goal">
-                            <p><i class="fas fa-trophy"></i> <strong>Цель:</strong> Взять ранг Суверен и стать топом сервера! Участвовать в профессиональных турнирах.</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Другие игры -->
-                <div class="other-games">
-                    <h3>Другие любимые игры:</h3>
-                    <div class="games-list">
-                        <div class="game-item">
-                            <div class="game-icon">
-                                <i class="fas fa-crosshairs"></i>
-                            </div>
-                            <div class="game-info">
-                                <h4>CS:GO 2</h4>
-                                <p>Тактический шутер</p>
-                            </div>
-                        </div>
-                        <div class="game-item">
-                            <div class="game-icon">
-                                <i class="fas fa-robot"></i>
-                            </div>
-                            <div class="game-info">
-                                <h4>Detroit: Become Human</h4>
-                                <p>Сюжетная драма</p>
-                            </div>
-                        </div>
-                        <div class="game-item">
-                            <div class="game-icon">
-                                <i class="fas fa-gun"></i>
-                            </div>
-                            <div class="game-info">
-                                <h4>Borderlands 3</h4>
-                                <p>Экшен-RPG</p>
-                            </div>
-                        </div>
-                        <div class="game-item">
-                            <div class="game-icon">
-                                <i class="fas fa-star"></i>
-                            </div>
-                            <div class="game-info">
-                                <h4>Honkai Star Rail</h4>
-                                <p>Космическая RPG</p>
-                            </div>
-                        </div>
-                        <div class="game-item">
-                            <div class="game-icon">
-                                <i class="fas fa-user-secret"></i>
-                            </div>
-                            <div class="game-info">
-                                <h4>R.E.P.O.</h4>
-                                <p>Инди-хоррор</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+  <div class="stage" id="stage"></div>
 
-    <!-- Мечты -->
-    <section id="dreams" class="section">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Мои <span class="highlight">мечты</span></h2>
-                <p class="section-subtitle">К чему я стремлюсь в жизни</p>
-            </div>
-            
-            <div class="dreams-timeline">
-                <div class="timeline-item">
-                    <div class="timeline-year">2025</div>
-                    <div class="timeline-content">
-                        <h3>Успешно сдать ЕГЭ</h3>
-                        <p>Набрать высокие баллы по биологии, химии и русскому языку для поступления в медицинский университет.</p>
-                    </div>
-                </div>
-                
-                <div class="timeline-item">
-                    <div class="timeline-year">2025-2026</div>
-                    <div class="timeline-content">
-                        <h3>Поступить в медицинский</h3>
-                        <p>Стать студенткой медицинского университета в Уфе и начать изучение профессии врача.</p>
-                    </div>
-                </div>
-                
-                <div class="timeline-item">
-                    <div class="timeline-year">2026-2030</div>
-                    <div class="timeline-content">
-                        <h3>Учиться и становиться врачом</h3>
-                        <p>Освоить медицинские науки, пройти практику и стать квалифицированным специалистом.</p>
-                    </div>
-                </div>
-                
-                <div class="timeline-item">
-                    <div class="timeline-year">В Wild Rift</div>
-                    <div class="timeline-content">
-                        <h3>Стать Сувереном</h3>
-                        <p>Взять высший ранг, стать топом сервера и участвовать в профессиональных турнирах.</p>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="dream-quote">
-                <i class="fas fa-quote-left"></i>
-                <p>"Я верю, что упорная учёба поможет мне стать врачом, а любовь к играм — достичь вершины в Wild Rift. Мечты сбываются, если к ним идти!"</p>
-                <i class="fas fa-quote-right"></i>
-                <p class="quote-author">— Карина Бахтигареева</p>
-            </div>
-        </div>
-    </section>
+  <div class="rate">
+    <button class="rb rb-back" id="btnBack" title="Предыдущая (←)">↩</button>
+    <button class="rb rb-dont" data-rate="dont"><span>😿</span>Не знаю</button>
+    <button class="rb rb-almost" data-rate="almost"><span>🤔</span>Почти</button>
+    <button class="rb rb-know" data-rate="know"><span>💖</span>Знаю</button>
+  </div>
+  <p class="hint">Нажми на карточку или пробел — перевернуть · свайп вправо — знаю, влево — не знаю · клавиши 1 2 3</p>
+</section>
 
-    <!-- Футер -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-logo">Карина Бахтигареева</div>
-                <p>11 класс • Будущий врач • Мейнер Нами • Уфа</p>
-                
-                <div class="footer-stats">
-                    <div class="footer-stat">
-                        <i class="fas fa-user-md"></i>
-                        <span>Будущий врач</span>
-                    </div>
-                    <div class="footer-stat">
-                        <i class="fas fa-water"></i>
-                        <span>Мейнер Нами</span>
-                    </div>
-                    <div class="footer-stat">
-                        <i class="fas fa-trophy"></i>
-                        <span>Победитель турнира</span>
-                    </div>
-                </div>
-                
-                <div class="footer-social">
-                    <a href="#"><i class="fab fa-vk"></i></a>
-                    <a href="#"><i class="fab fa-telegram"></i></a>
-                    <a href="#"><i class="fab fa-instagram"></i></a>
-                </div>
-                
-                <div class="footer-copyright">
-                    <p>© 2025 Карина Бахтигареева. Все мечты сбудутся!</p>
-                    <p class="footer-note">Сайт создан с любовью к медицине и играм</p>
-                </div>
-            </div>
-        </div>
-    </footer>
+<!-- ============ КАЗИНО ============ -->
+<section class="view" id="view-casino">
+  <div class="casino">
+    <div class="table" aria-hidden="true">
+      <div class="table-light"></div>
+      <div id="paperPile"></div>
+    </div>
 
-    <!-- JS с версией для сброса кэша -->
-    <script src="script.js?v=5.0"></script>
+    <div class="casino-inner">
+      <div class="casino-head">
+        <h2>Казино билетов <span class="neon">✦</span></h2>
+        <p>Каждый раз выпадает новый билет: пока не выпадут все 76, повторов не будет, а соседние номера и одна и та же тема подряд не выпадают. Билеты, где ты «не знаешь», выпадают чуть чаще 😉</p>
+        <div class="casino-tabs">
+          <button class="ct active" data-ctab="case">🎁 Кейс</button>
+          <button class="ct" data-ctab="wheel">🎡 Рулетка</button>
+        </div>
+        <div class="bag-info">В этом круге осталось <b id="bagLeft">76</b> из 76 билетов <span class="bag-bar"><i id="bagBar"></i></span></div>
+      </div>
+
+      <!-- кейс -->
+      <div class="cpanel" id="cp-case">
+        <div class="roller-wrap" id="rollerWrap">
+          <div class="roller" id="roller">
+            <div class="strip" id="strip"></div>
+          </div>
+          <div class="marker"></div>
+          <div class="roller-fade l"></div><div class="roller-fade r"></div>
+        </div>
+        <div class="case-box" id="caseBox">
+          <div class="cb-lid"></div>
+          <div class="cb-body"><span>💗</span></div>
+          <div class="cb-name">Кейс «Морфология»</div>
+        </div>
+        <div class="rarity-legend">
+          <span style="--rc:#4b69ff">Обычный</span>
+          <span style="--rc:#8847ff">Редкий</span>
+          <span style="--rc:#d32ce6">Засекреченный</span>
+          <span style="--rc:#eb4b4b">Тайный</span>
+          <span style="--rc:#ffcc33">★ Любовный</span>
+        </div>
+        <button class="big-btn" id="openCase"><span>Открыть кейс</span><small>бесплатно для принцессы</small></button>
+      </div>
+
+      <!-- рулетка -->
+      <div class="cpanel hidden" id="cp-wheel">
+        <div class="wheel-wrap">
+          <div class="wheel-pointer" id="wheelPointer">▼</div>
+          <canvas id="wheel" width="560" height="560"></canvas>
+          <button class="wheel-hub" id="spinWheel">Крути!</button>
+        </div>
+        <div class="wheel-legend">
+          <span><i class="dot d-know"></i>знаю</span><span><i class="dot d-almost"></i>почти</span><span><i class="dot d-dont"></i>не знаю</span><span><i class="dot d-new"></i>ещё не было</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ СПИСОК ============ -->
+<section class="view" id="view-list">
+  <div class="list-head">
+    <h2>Все билеты 📚</h2>
+    <input id="search" type="search" placeholder="Поиск: почки, копыто, сердце…" autocomplete="off">
+    <div class="topic-chips" id="topicChips"></div>
+  </div>
+  <div class="tlist" id="tlist"></div>
+</section>
+
+<!-- ============ СТАТИСТИКА ============ -->
+<section class="view" id="view-stats">
+  <h2 class="st-title">Твоя статистика, умничка 📊</h2>
+  <div class="st-top">
+    <div class="ring-card">
+      <svg viewBox="0 0 120 120" class="ring" id="ring"></svg>
+      <div class="ring-center"><b id="ringPct">0%</b><small>выучено</small></div>
+    </div>
+    <div class="st-nums">
+      <div class="sn s-know"><b id="sKnow">0</b><span>💖 знаю</span></div>
+      <div class="sn s-almost"><b id="sAlmost">0</b><span>🤔 почти</span></div>
+      <div class="sn s-dont"><b id="sDont">0</b><span>😿 не знаю</span></div>
+      <div class="sn s-new"><b id="sNew">76</b><span>🌱 не открывала</span></div>
+    </div>
+  </div>
+  <div class="st-cards">
+    <div class="sc"><span>🔥</span><b id="sStreak">0</b><small>дней подряд</small></div>
+    <div class="sc"><span>✍️</span><b id="sAnswers">0</b><small>всего ответов</small></div>
+    <div class="sc"><span>🏆</span><b id="sPasses">0</b><small>пройдено кругов</small></div>
+    <div class="sc"><span>🎁</span><b id="sCases">0</b><small>открыто кейсов</small></div>
+    <div class="sc"><span>🎡</span><b id="sSpins">0</b><small>прокручено рулеток</small></div>
+    <div class="sc"><span>📅</span><b id="sToday">0</b><small>ответов сегодня</small></div>
+  </div>
+
+  <div class="st-block">
+    <h3>Активность за неделю</h3>
+    <div class="week" id="week"></div>
+  </div>
+
+  <div class="st-block">
+    <h3>По темам</h3>
+    <div class="topics-prog" id="topicsProg"></div>
+  </div>
+
+  <div class="st-block">
+    <h3>Все 76 билетов <small>нажми на любой, чтобы повторить</small></h3>
+    <div class="grid76" id="grid76"></div>
+  </div>
+
+  <button class="reset" id="resetBtn">Сбросить статистику</button>
+</section>
+</main>
+
+<!-- модалка с билетом -->
+<div class="modal hidden" id="modal">
+  <div class="modal-bg" data-close></div>
+  <div class="modal-box">
+    <button class="modal-x" data-close>✕</button>
+    <div class="drop-banner" id="dropBanner"></div>
+    <div class="modal-stage" id="modalStage"></div>
+    <div class="rate small">
+      <button class="rb rb-dont" data-mrate="dont"><span>😿</span>Не знаю</button>
+      <button class="rb rb-almost" data-mrate="almost"><span>🤔</span>Почти</button>
+      <button class="rb rb-know" data-mrate="know"><span>💖</span>Знаю</button>
+    </div>
+  </div>
+</div>
+
+<!-- финал -->
+<div class="celebrate hidden" id="celebrate">
+  <canvas id="confetti"></canvas>
+  <div class="cel-inner">
+    <div class="cel-heart">💗</div>
+    <div class="cel-words" id="celWords"></div>
+    <div class="cel-final hidden" id="celFinal">
+      <h2 id="celTitle">Ты прошла все 76 билетов!</h2>
+      <p id="celText"></p>
+      <div class="cel-stats" id="celStats"></div>
+      <div class="cel-btns">
+        <button class="big-btn" id="celAgain"><span>Ещё круг 💞</span></button>
+        <button class="ghost-btn" id="celClose">Закрыть</button>
+      </div>
+      <div class="cel-sign">Люблю тебя, Марсель</div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
