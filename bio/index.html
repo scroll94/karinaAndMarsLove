@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Биология для Кариночки 🍓</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#ff8fb8; --pink2:#ffc2d9; --pink3:#fff0f6; --rose:#e8558a;
+  --mint:#7fd8b5; --peach:#ffc38f; --lav:#c9b3ff; --ink:#6b3a52;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{
+  font-family:'Nunito',system-ui,sans-serif;color:var(--ink);
+  background:linear-gradient(160deg,#ffe3ef 0%,#fff4f8 45%,#f3e8ff 100%) fixed;
+  overflow-x:hidden;
+}
+.bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.bg span{position:absolute;bottom:-60px;font-size:24px;opacity:.55;animation:float linear infinite}
+.fc-front{position:fixed;top:calc(100vh + 10px);z-index:20;pointer-events:none;opacity:.93;animation:catfly linear infinite}
+.fc-front img{display:block;width:100%;animation:sway ease-in-out infinite alternate;filter:drop-shadow(0 6px 12px #e8558a44)}
+.bg .fc{position:absolute;bottom:-170px;animation:catfly linear infinite;will-change:transform}
+.bg .fc img{display:block;width:100%;animation:sway ease-in-out infinite alternate;filter:drop-shadow(0 6px 12px #e8558a44)}
+@keyframes catfly{to{transform:translateY(calc(-100vh - 260px))}}
+@keyframes sway{from{transform:rotate(-14deg) translateX(-16px)}to{transform:rotate(14deg) translateX(16px)}}
+@keyframes float{to{transform:translateY(-115vh) rotate(25deg)}}
+.wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:18px 14px 60px}
+header{text-align:center;margin-bottom:10px}
+header h1{margin:6px 0 2px;font-size:clamp(24px,5vw,34px);font-weight:900;color:var(--rose);letter-spacing:.3px}
+header p{margin:0;font-weight:700;opacity:.75}
+.hello-cat{width:118px;height:118px;object-position:50% 30%;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 6px 18px #ff8fb855;background:var(--pink2)}
+
+.panel{background:#ffffffcc;backdrop-filter:blur(6px);border-radius:22px;padding:12px 14px;box-shadow:0 8px 24px #e8558a1f;margin:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-weight:800;font-size:13px;opacity:.7;margin-right:2px;min-width:70px}
+.chip{border:2px solid var(--pink2);background:#fff;color:var(--ink);font:inherit;font-weight:800;font-size:13px;
+  padding:6px 12px;border-radius:999px;cursor:pointer;transition:.15s}
+.chip:hover{transform:translateY(-1px)}
+.chip.on{background:var(--pink);border-color:var(--pink);color:#fff;box-shadow:0 4px 12px #ff8fb866}
+.row+.row{margin-top:8px}
+input[type=number]{width:58px;font:inherit;font-weight:800;border:2px solid var(--pink2);border-radius:12px;padding:5px 6px;color:var(--ink);text-align:center}
+details summary{cursor:pointer;font-weight:900;color:var(--rose);list-style:none}
+details summary::-webkit-details-marker{display:none}
+
+.progress{height:14px;border-radius:999px;background:#ffe1ec;overflow:hidden;display:flex}
+.progress i{display:block;height:100%;transition:width .3s}
+.pk{background:var(--mint)} .pa{background:var(--peach)} .pu{background:#ff9aa8}
+.counts{display:flex;justify-content:space-between;font-weight:800;font-size:13px;margin-top:6px;flex-wrap:wrap;gap:6px}
+
+.stage{perspective:1400px;margin-top:14px}
+.drag{position:relative;touch-action:none;user-select:none;-webkit-user-select:none;will-change:transform}
+.drag.fly{transition:transform .28s ease-in,opacity .28s ease-in}
+.drag.snap{transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.card{position:relative;width:100%;display:grid;cursor:pointer;transform-style:preserve-3d;transition:transform .32s cubic-bezier(.3,1.4,.5,1)}
+.card.flip{transform:rotateY(180deg)}
+.face{grid-area:1/1;min-height:360px;position:relative;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:28px;
+  background:#fff;box-shadow:0 14px 34px #e8558a2e;padding:26px 22px 22px;display:flex;flex-direction:column;border:4px solid #fff}
+.front{background:linear-gradient(160deg,#fff 0%,#fff6fa 100%)}
+.back{transform:rotateY(180deg);background:linear-gradient(160deg,#fffdf6 0%,#f6fff9 100%)}
+.tag{align-self:flex-start;font-size:12px;font-weight:900;background:var(--pink3);color:var(--rose);padding:4px 10px;border-radius:999px}
+.back .tag{background:#e6fbf2;color:#2f9a72}
+.qtext{margin:auto 0;text-align:center;font-size:clamp(19px,3.6vw,25px);font-weight:900;line-height:1.35;padding:10px 4px}
+.atext{margin-top:10px;font-size:15px;line-height:1.5;font-weight:600;white-space:pre-line;padding-right:4px}
+.atext b{color:var(--rose)}
+.back .qtext.small{font-size:16px;margin:10px 0 0}
+.back .qtext.small:empty{display:none}
+
+.hint{text-align:center;font-size:12px;font-weight:800;opacity:.45;margin-top:8px}
+.paw{position:absolute;right:16px;bottom:12px;font-size:26px;opacity:.85}
+.status-dot{position:absolute;top:18px;right:18px;font-size:20px}
+.atext::-webkit-scrollbar{width:6px}.atext::-webkit-scrollbar-thumb{background:var(--pink2);border-radius:9px}
+
+.btns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.mark{border:none;font:inherit;font-weight:900;font-size:16px;padding:14px 6px;border-radius:20px;cursor:pointer;color:#fff;
+  box-shadow:0 6px 0 #0000001a;transition:transform .1s}
+.mark:active{transform:translateY(3px);box-shadow:0 3px 0 #0000001a}
+.mark small{display:block;font-size:11px;opacity:.85;font-weight:800}
+.m-u{background:#ff8fa0}.m-a{background:#ffb26b}.m-k{background:#57c99c}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-weight:800}
+.nav button{border:none;background:#fff;color:var(--rose);font:inherit;font-weight:900;padding:8px 14px;border-radius:14px;cursor:pointer;box-shadow:0 3px 10px #e8558a22}
+.timer{font-weight:900;color:var(--rose)}
+
+.toast{position:fixed;left:50%;top:18px;transform:translateX(-50%) translateY(-120px);background:#fff;color:var(--rose);font-weight:900;
+  padding:10px 18px;border-radius:999px;box-shadow:0 8px 24px #e8558a33;z-index:50;transition:transform .35s cubic-bezier(.3,1.5,.5,1);white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+.modal{position:fixed;inset:0;background:#ffd6e6cc;backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;z-index:40;padding:16px}
+.modal.show{display:flex}
+.mbox{background:#fff;border-radius:30px;max-width:420px;width:100%;padding:22px;text-align:center;box-shadow:0 20px 50px #e8558a44;animation:pop .45s cubic-bezier(.3,1.6,.5,1);max-height:92vh;overflow:auto}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.mbox img{width:100%;max-height:260px;object-fit:cover;border-radius:22px;background:var(--pink3);min-height:160px}
+.mbox h2{color:var(--rose);font-weight:900;margin:14px 0 6px;font-size:24px}
+.mbox p{font-weight:700;margin:6px 0}
+.mbox .res{display:flex;justify-content:center;gap:10px;margin:10px 0;font-weight:900}
+.mbox .res span{padding:6px 12px;border-radius:14px}
+.big{border:none;font:inherit;font-weight:900;font-size:15px;padding:12px 16px;border-radius:16px;cursor:pointer;margin:4px;color:#fff;background:var(--pink)}
+.big.alt{background:#fff;color:var(--rose);border:2px solid var(--pink2)}
+
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;margin-top:8px}
+.list button{border:none;font:inherit;font-weight:900;border-radius:12px;padding:8px 0;cursor:pointer;background:#f3eef1;color:var(--ink)}
+.list .k{background:#c8f1e0}.list .a{background:#ffe0c2}.list .u{background:#ffd0d7}
+.legend{font-size:12px;font-weight:800;opacity:.7;margin-top:6px}
+.small-btn{border:none;background:transparent;color:var(--rose);font:inherit;font-weight:900;cursor:pointer;text-decoration:underline}
+.heart{position:fixed;pointer-events:none;z-index:60;font-size:22px;animation:burst 1.2s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) scale(.4);opacity:0}}
+footer{text-align:center;font-weight:800;opacity:.55;font-size:13px;margin-top:22px}
+.swipe-lbl{position:absolute;z-index:5;font-weight:900;font-size:22px;padding:8px 16px;border-radius:16px;color:#fff;opacity:0;pointer-events:none;transition:opacity .1s}
+.sl-u{left:14px;top:40%;background:#ff8fa0;transform:rotate(-12deg)}
+.sl-a{right:14px;top:40%;background:#ffb26b;transform:rotate(12deg)}
+.sl-k{left:50%;bottom:18px;transform:translateX(-50%);background:#57c99c}
+.sl-n{left:50%;top:14px;transform:translateX(-50%);background:var(--lav)}
+#rgift{position:fixed;left:0;top:0;z-index:36;cursor:pointer;line-height:1;padding:6px;user-select:none;-webkit-user-select:none;pointer-events:none;transform:translate(-50%,-50%) scale(0);transition:transform .16s cubic-bezier(.3,1.6,.5,1)}
+#rgift.show{pointer-events:auto;transform:translate(-50%,-50%) scale(1) rotate(var(--r,0deg))}
+.swipe-help{display:flex;justify-content:space-between;font-size:12px;font-weight:900;opacity:.55;margin:8px 4px 0}
+#pawbox{position:fixed;left:0;top:0;width:min(250px,55vw);height:0;z-index:35;transform-origin:50% 0;pointer-events:none;overflow:visible}
+#paw{position:relative;transform:translateY(-110%);transition:transform .28s cubic-bezier(.3,1.3,.5,1);filter:drop-shadow(0 8px 14px #6b3a5255);pointer-events:none}
+#paw.show{transform:translateY(-6%)}
+#paw img{width:100%;display:block;pointer-events:none}
+#paw .gift{display:none;position:absolute;left:69%;top:96%;transform:translate(-50%,-25%);font-size:clamp(30px,7vw,40px);animation:wob .35s ease-in-out infinite alternate;pointer-events:auto;cursor:pointer;padding:4px;line-height:1}
+.tabs{position:sticky;top:6px;z-index:25;display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#ffffffd9;backdrop-filter:blur(6px);padding:5px;border-radius:20px;box-shadow:0 6px 18px #e8558a26;margin:10px 0 4px}
+.tab{border:none;font:inherit;font-weight:900;font-size:15px;padding:10px 6px;border-radius:15px;cursor:pointer;background:transparent;color:var(--ink)}
+.tab.on{background:var(--pink);color:#fff;box-shadow:0 4px 12px #ff8fb866}
+.tab b{color:#2f9a72;background:#fff;border-radius:10px;padding:1px 7px;margin-left:3px;font-size:13px}
+.bankpage{text-align:center}
+.bankpage img{width:min(300px,78vw);filter:drop-shadow(0 12px 18px #6b3a5244)}
+.bankpage .bigsum{font-size:48px;font-weight:900;color:#2f9a72;margin:4px 0}
+.bankpage .facts{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;font-weight:800}
+.bankpage .facts span{background:var(--pink3);border-radius:14px;padding:6px 12px}
+.hist{list-style:none;padding:0;margin:12px 0 0;text-align:left;max-height:260px;overflow:auto}
+.hist li{display:flex;justify-content:space-between;padding:8px 12px;border-radius:12px;font-weight:800}
+.hist li:nth-child(odd){background:#fff6fa}
+.hist li b{color:#2f9a72}
+.bank.bump{animation:bump .35s}
+@keyframes bump{50%{transform:scale(1.2)}}
+.flyheart{position:fixed;z-index:70;pointer-events:none;font-size:24px;left:0;top:0}
+.bubble{position:relative;display:inline-block;background:#fff;border:3px solid var(--pink);border-radius:22px;padding:8px 16px;font-weight:900;font-size:19px;color:var(--rose);margin-bottom:10px;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+.bubble:after{content:"";position:absolute;left:50%;bottom:-13px;margin-left:-10px;border:10px solid transparent;border-top-color:var(--pink);border-bottom:0}
+.mbox img.cut{object-fit:contain;background:transparent;max-height:230px;min-height:0;border-radius:0;filter:drop-shadow(0 10px 16px #6b3a5244)}
+.bad .bubble{border-color:#9a7b8a;color:#4a3340}.bad .bubble:after{border-top-color:#9a7b8a}
+@keyframes wob{to{transform:translate(-50%,-25%) rotate(12deg) scale(1.1)}}
+.win h2{font-size:30px}
+.win .money{font-size:46px;font-weight:900;color:#2f9a72;margin:6px 0}
+@media(max-width:480px){.face{min-height:400px}.lbl{min-width:100%}.atext{font-size:14.5px}}
+</style>
+</head>
+<body>
+<div class="bg" id="bg"></div>
+<div class="toast" id="toast"></div>
+
+<div class="wrap">
+  <header>
+    <img class="hello-cat" id="helloCat" alt="Кариночка" src="img/karina.jpg">
+    <h1>Биология для Кариночки 🍓</h1>
+    <p id="greet">моя умничка, у тебя всё получится 💗</p>
+  </header>
+  <nav class="tabs"><button class="tab on" data-view="cards">📚 Карточки</button><button class="tab" data-view="bank" id="bank">🐱 Копилка<b id="bankSum">0 ₽</b></button></nav>
+  <div id="viewCards">
+
+  <div class="panel">
+    <div class="progress"><i class="pk" id="pk"></i><i class="pa" id="pa"></i><i class="pu" id="pu"></i></div>
+    <div class="counts">
+      <span>💚 знаю: <b id="ck">0</b></span>
+      <span>🧡 почти: <b id="ca">0</b></span>
+      <span>❤️ не знаю: <b id="cu">0</b></span>
+      <span>🤍 не трогали: <b id="cn">60</b></span>
+    </div>
+  </div>
+
+  <details class="panel" id="modes" open>
+    <summary>🎀 Режимы (нажми, чтобы свернуть)</summary>
+    <div style="margin-top:10px">
+      <div class="row"><span class="lbl">Порядок</span>
+        <button class="chip" data-g="order" data-v="seq">по порядку</button>
+        <button class="chip" data-g="order" data-v="rand">в разброс 🎲</button>
+        <button class="chip" data-g="order" data-v="rev">с конца ⬅️</button>
+        <button class="chip" data-g="order" data-v="hard">сначала трудные</button>
+      </div>
+      <div class="row"><span class="lbl">Сторона</span>
+        <button class="chip" data-g="side" data-v="qa">вопрос → ответ</button>
+        <button class="chip" data-g="side" data-v="aq">наоборот: ответ → вопрос</button>
+        <button class="chip" data-g="side" data-v="mix">вперемешку 🔀</button>
+      </div>
+      <div class="row"><span class="lbl">Какие</span>
+        <button class="chip" data-g="filter" data-v="all">все</button>
+        <button class="chip" data-g="filter" data-v="u">только «не знаю»</button>
+        <button class="chip" data-g="filter" data-v="ua">«не знаю» + «почти»</button>
+        <button class="chip" data-g="filter" data-v="new">ещё не трогали</button>
+      </div>
+      <div class="row"><span class="lbl">Номера</span>
+        с <input type="number" id="from" min="1" max="60" value="1"> по <input type="number" id="to" min="1" max="60" value="60">
+        <button class="chip" id="r1">1–20</button><button class="chip" id="r2">21–40</button><button class="chip" id="r3">41–60</button>
+      </div>
+      <div class="row"><span class="lbl">Сложнее</span>
+        <button class="chip" data-t="marathon">🔁 до победы (ошибки возвращаются)</button>
+        <button class="chip" data-t="timer">⏱ на время (25 сек)</button>
+        <button class="chip" data-t="hideNum">🙈 без номеров</button>
+        <button class="chip" data-t="limit">🍬 только 10 карточек</button>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="big" id="start">🔀 Перемешать и начать</button>
+        <button class="big alt" id="reset">сбросить статистику</button>
+      </div>
+    </div>
+  </details>
+
+  <div class="stage">
+    <div class="drag" id="drag">
+    <span class="swipe-lbl sl-u" id="slu">Не знаю ❤️</span><span class="swipe-lbl sl-a" id="sla">Почти 🧡</span><span class="swipe-lbl sl-k" id="slk">Знаю 💚</span><span class="swipe-lbl sl-n" id="sln">Дальше ⬆️</span>
+    <div class="card" id="card">
+      <div class="face front"><span class="tag" id="ftag"></span><span class="status-dot" id="fdot"></span><div class="qtext" id="ftext"></div><div class="hint">нажми — перевернётся 🐾</div><span class="paw">🐱</span></div>
+      <div class="face back"><span class="tag" id="btag"></span><div class="qtext small" id="bq"></div><div class="atext" id="btext"></div></div>
+    </div>
+    </div>
+  </div>
+  <div class="swipe-help"><span>← не знаю</span><span>↑ дальше</span><span>↓ знаю</span><span>почти →</span></div>
+
+  <div class="btns">
+    <button class="mark m-u" data-m="u">Не знаю<small>❤️ свайп ←</small></button>
+    <button class="mark m-k" data-m="k">Знаю<small>💚 свайп ↓</small></button>
+    <button class="mark m-a" data-m="a">Почти<small>🧡 свайп →</small></button>
+  </div>
+  <div class="nav">
+    <button id="prev">← назад</button>
+    <span><span id="pos">1 / 60</span> <span class="timer" id="timer"></span></span>
+    <button id="skip">пропустить →</button>
+  </div>
+
+  <details class="panel" style="margin-top:16px">
+    <summary>📊 Статистика по вопросам</summary>
+    <div class="list" id="list"></div>
+    <div class="legend">💚 знаю · 🧡 почти · ❤️ не знаю · серые — ещё не отвечала. Нажми номер — откроется этот вопрос.</div>
+    <p style="font-weight:800;margin:10px 0 0">Пройдено кругов: <b id="rounds">0</b> · всего ответов: <b id="total">0</b></p>
+  </details>
+
+  </div>
+  <section id="viewBank" class="bankpage" hidden>
+    <div class="panel">
+      <div class="bubble">О да, детка, мои бабосики 💸</div><br>
+      <img src="img/cat-sit.png" alt="кошка-копилка">
+      <div class="bigsum" id="bankBig">0 ₽</div>
+      <div class="facts"><span>🎁 поймано: <b id="bankN">0</b></span><span>👑 самый большой: <b id="bankMax">—</b></span></div>
+      <p style="font-weight:700;opacity:.75;margin:12px 0 0">Где-то на сайте прячется подарок 🎁 — он выпрыгивает в случайном месте меньше чем на секунду.<br>Лови! А кошка будет отвлекать 😼</p>
+      <ul class="hist" id="hist"></ul>
+    </div>
+  </section>
+  <footer>сделано с любовью для моей принцессы 💗 · пробел — перевернуть · ← не знаю · ↑ дальше · ↓ знаю · → почти</footer>
+</div>
+
+<div id="pawbox"><div id="paw"><img src="img/cat-paw.png" alt=""></div></div>
+<div id="rgift">🎁</div>
+<div class="modal win" id="win"><div class="mbox">
+  <div class="bubble">О да, детка, мои бабосики 💸</div>
+  <img class="cut" src="img/cat-sit.png" alt="кошка">
+  <h2>🎉 Вы выиграли!</h2>
+  <div class="money" id="winSum">+500 ₽</div>
+  <p>Ты нашла спрятанный подарок и успела поймать 💗<br>В копилке будет <b id="winTotal"></b>. Скриншот — и забирай у Марса 😘</p>
+  <button class="big" id="winOk">в копилку! 💗</button>
+</div></div>
+
+<div class="modal" id="modal">
+  <div class="mbox">
+    <div class="bubble" id="mbubble" style="display:none">мяу мяу мяу мяу 😾</div>
+    <img id="mcat" alt="котик">
+    <h2 id="mtitle"></h2>
+    <p id="mtext"></p>
+    <div class="res" id="mres"></div>
+    <button class="big" id="again">ещё раз 🔁</button>
+    <button class="big alt" id="errs">повторить ошибки</button>
+  </div>
+</div>
+
+<script>
+const QA = [
+["Живые системы: уровни биологической организации",
+"**Уровни:** молекулярный → клеточный → тканевый → органный → организменный → популяционно-видовой → биогеоценотический (экосистемный) → биосферный.\n**Признаки живого:** обмен веществ и энергии, самовоспроизведение, наследственность, изменчивость, раздражимость, рост и развитие, саморегуляция (гомеостаз)."],
+["Строение прокариотической и эукариотической клетки, их особенности и различия",
+"**Прокариоты** (бактерии): нет оформленного ядра, кольцевая ДНК в нуклеоиде, плазмиды, нет мембранных органоидов, рибосомы 70S, стенка из муреина, деление надвое.\n**Эукариоты** (растения, животные, грибы): есть ядро, линейные хромосомы с гистонами, мембранные органоиды (ЭПС, Гольджи, митохондрии, лизосомы, пластиды), рибосомы 80S, цитоскелет, митоз и мейоз."],
+["Строение ядра, хромосом. Значение ядра для жизнедеятельности клетки",
+"**Ядро:** двойная мембрана с порами, кариоплазма, хроматин, ядрышко (синтез рРНК, сборка рибосом).\n**Хромосома:** ДНК + белки-гистоны; 2 хроматиды, центромера, плечи, теломеры. Соматические клетки 2n, гаметы n; у человека 46. Кариотип — набор хромосом вида.\n**Значение:** хранит и передаёт наследственную информацию, управляет синтезом белка и всей жизнедеятельностью клетки."],
+["Строение и функции ДНК. Редупликация",
+"**ДНК** — двойная спираль (Уотсон и Крик, 1953). Нуклеотид = дезоксирибоза + фосфат + основание (А, Т, Г, Ц). Комплементарность: А=Т (2 связи), Г≡Ц (3 связи). Цепи антипараллельны.\n**Функция:** хранение и передача наследственной информации.\n**Редупликация** — удвоение ДНК в S-периоде, полуконсервативное (одна цепь старая, одна новая). Геликаза раскручивает, ДНК-полимераза достраивает, отстающая цепь — фрагменты Оказаки, их сшивает лигаза."],
+["Типы РНК, их функции. Транскрипция",
+"**РНК:** одна цепь, рибоза, урацил вместо тимина.\n• **иРНК (мРНК)** — переносит информацию от ДНК к рибосомам;\n• **тРНК** — доставляет аминокислоты, «клеверный лист», антикодон;\n• **рРНК** — входит в состав рибосом (~80%).\n**Транскрипция** — синтез РНК на матрице ДНК ферментом РНК-полимеразой по принципу комплементарности, в ядре; затем процессинг (сплайсинг — вырезание интронов)."],
+["Биосинтез белка (трансляция)",
+"Синтез белка на рибосомах в цитоплазме по матрице иРНК.\n• **Инициация:** старт-кодон АУГ (метионин);\n• **Элонгация:** тРНК приносит аминокислоту (антикодон комплементарен кодону), образуется пептидная связь, рибосома сдвигается на триплет;\n• **Терминация:** стоп-кодоны УАА, УАГ, УГА.\nЭнергия — АТФ/ГТФ. Несколько рибосом на одной иРНК — полисома."],
+["Генетический код, его свойства",
+"Генетический код — запись последовательности аминокислот белка последовательностью нуклеотидов.\n**Свойства:** триплетность (1 аминокислота = 3 нуклеотида); вырожденность (64 кодона на 20 аминокислот); однозначность; универсальность (един для всех организмов); неперекрываемость; непрерывность (нет «запятых»). Старт-кодон АУГ, 3 стоп-кодона."],
+["Клеточный цикл, подготовка к делению. Митоз — определение, фазы, значение",
+"**Интерфаза:** G1 — рост, синтез белков; S — удвоение ДНК; G2 — подготовка к делению, синтез АТФ и белков веретена.\n**Митоз** — непрямое деление соматических клеток: из 2n → две клетки 2n.\n• **Профаза** — спирализация хромосом, исчезают оболочка ядра и ядрышко, веретено деления;\n• **Метафаза** — хромосомы на экваторе;\n• **Анафаза** — хроматиды расходятся к полюсам;\n• **Телофаза** — деспирализация, образуются ядра, цитокинез.\n**Значение:** рост, регенерация, бесполое размножение, постоянство числа хромосом."],
+["Мейоз — определение, фазы, отличия от митоза, значение",
+"**Мейоз** — деление с уменьшением числа хромосом вдвое; образуются гаметы. Два деления подряд.\n**Мейоз I (редукционный):** профаза I — конъюгация и кроссинговер; метафаза I — биваленты на экваторе; анафаза I — расходятся целые гомологичные хромосомы; телофаза I — 2 клетки n2c.\n**Мейоз II** — как митоз, без удвоения ДНК → 4 клетки nc.\n**Отличия от митоза:** 2 деления, 4 гаплоидные клетки, конъюгация и кроссинговер, клетки генетически разные.\n**Значение:** постоянство числа хромосом в поколениях, комбинативная изменчивость."],
+["Образование половых клеток — гаметогенез. Значение полового размножения",
+"Сперматогенез (семенники) и оогенез (яичники).\n**Фазы:** размножение (митоз) → рост → созревание (мейоз) → формирование (только у сперматогенеза).\nИз 1 сперматоцита — **4 сперматозоида**; из 1 ооцита — **1 яйцеклетка + 3 полярных тельца**.\n**Значение полового размножения:** комбинация генов двух родителей, генетическое разнообразие потомства, лучшая приспособленность, материал для отбора."],
+["Онтогенез: определение, этапы, типы онтогенеза у различных животных",
+"**Онтогенез** — индивидуальное развитие организма от зиготы до смерти.\n**Этапы:** эмбриональный (до рождения/выхода из яйца) и постэмбриональный.\n**Типы:** прямой — детёныш похож на взрослого (рептилии, птицы, млекопитающие); непрямой — с метаморфозом (насекомые, земноводные). Также: личиночный, яйцекладный, внутриутробный."],
+["Развитие зародыша у животных",
+"Зигота → **дробление** (бластомеры, морула) → **бластула** (однослойный зародыш с полостью) → **гаструла** (эктодерма, энтодерма, затем мезодерма) → **нейрула** → органогенез.\n• **Эктодерма** — нервная система, органы чувств, эпидермис;\n• **Энтодерма** — эпителий кишечника, печень, поджелудочная, лёгкие;\n• **Мезодерма** — скелет, мышцы, кровеносная, выделительная, половая системы."],
+["Постэмбриональное развитие организмов",
+"От рождения (выхода из яйца) до смерти.\n**Прямое** — рост и половое созревание.\n**Непрямое (с метаморфозом):**\n• полное превращение: яйцо → личинка → куколка → имаго (бабочки, жуки, мухи);\n• неполное: яйцо → личинка (нимфа) → имаго (кузнечики, тараканы, клопы);\n• лягушка: головастик → взрослая.\nПериоды: ювенильный → зрелость → старение."],
+["Элементарные факторы эволюции",
+"Мутационный процесс, популяционные волны (колебания численности), дрейф генов, изоляция, поток генов (миграции) и **естественный отбор — единственный направляющий фактор**.\nЭлементарная единица эволюции — **популяция**; элементарное явление — изменение генофонда популяции."],
+["Естественный отбор как направляющий фактор эволюции, его формы, примеры",
+"**Естественный отбор** — выживание и размножение наиболее приспособленных.\n• **Движущий** — при изменении условий сдвигает норму: берёзовая пяденица, устойчивость насекомых к ядохимикатам;\n• **Стабилизирующий** — в постоянных условиях сохраняет среднюю норму: в бурю гибнут воробьи со слишком длинными и короткими крыльями;\n• **Дизруптивный (разрывающий)** — выгодны крайние формы: на островах насекомые с мощными крыльями или бескрылые;\n• **Половой** — хвост павлина."],
+["Изоляция как фактор эволюции",
+"**Изоляция** — барьеры, мешающие скрещиванию.\n• **Географическая** — горы, реки, моря;\n• **Биологическая:** экологическая (разные места обитания), сезонная (разные сроки размножения), этологическая (поведение), морфологическая (строение половых органов), генетическая (бесплодие гибридов — мул).\n**Значение:** закрепляет различия и ведёт к видообразованию."],
+["Аллопатрический и симпатрический способы видообразования",
+"**Аллопатрическое (географическое)** — популяции разделены барьером или расселением: вьюрки Дарвина на Галапагосах, подвиды большой синицы, лиственница сибирская и даурская.\n**Симпатрическое (экологическое)** — на одной территории за счёт экологической изоляции, полиплоидии, хромосомных перестроек: расы севанской форели, погремок, полиплоидная пшеница."],
+["Критерии вида",
+"Морфологический, физиологический, биохимический, генетический (кариотип), экологический, географический (ареал), этологический, исторический.\n**Вид** — совокупность особей, сходных по признакам, свободно скрещивающихся с плодовитым потомством и занимающих общий ареал.\nНи один критерий не абсолютен — нужна совокупность (виды-двойники)."],
+["Основные направления эволюции (биологический регресс, стабилизация, прогресс)",
+"По Северцову:\n• **Биологический прогресс** — рост численности, расширение ареала, новые виды (насекомые, грызуны, цветковые);\n• **Биологический регресс** — снижение численности, сужение ареала, вымирание (амурский тигр, латимерия, гинкго);\n• **Стабилизация** — численность и ареал примерно постоянны."],
+["Способы достижения биологического прогресса (ароморфоз, идиоадаптация, дегенерация)",
+"• **Ароморфоз** — крупное изменение, повышающее уровень организации: 4-камерное сердце, теплокровность, лёгкие, позвоночник, семя, цветок;\n• **Идиоадаптация** — частное приспособление без повышения уровня: окраска, форма клюва, ласты тюленя;\n• **Общая дегенерация** — упрощение при паразитизме или сидячем образе жизни: у ленточных червей нет пищеварительной системы, повилика, асцидии."],
+["Дивергенция, конвергенция и параллелизм. Гомологичные и аналогичные органы",
+"• **Дивергенция** — расхождение признаков у родственных форм → **гомологичные органы** (одно происхождение, разные функции): рука человека, крыло птицы, ласт кита; колючки кактуса — листья;\n• **Конвергенция** — схождение признаков у неродственных в сходных условиях → **аналогичные органы** (разное происхождение, одна функция): крыло бабочки и птицы; форма тела акулы и дельфина;\n• **Параллелизм** — независимое появление сходных признаков у родственных групп (ластоногие: тюлени и моржи)."],
+["Движущие силы эволюции по Ч. Дарвину",
+"«Происхождение видов», 1859.\n• **Изменчивость:** определённая (групповая, не наследуется) и неопределённая (индивидуальная, наследуется — материал для отбора);\n• **Наследственность;**\n• **Борьба за существование:** внутривидовая (самая острая), межвидовая, с неблагоприятными условиями. Причина — размножение в геометрической прогрессии при ограниченных ресурсах;\n• **Естественный отбор** — итог борьбы."],
+["Доказательства эволюции",
+"• **Сравнительно-анатомические:** гомологичные органы, рудименты (аппендикс, копчик), атавизмы (хвост, многососковость);\n• **Эмбриологические:** закон зародышевого сходства (Бэр), биогенетический закон Геккеля–Мюллера (жаберные щели у зародыша человека);\n• **Палеонтологические:** ископаемые, переходные формы (археоптерикс, кистепёрые рыбы, зверозубые ящеры), ряд лошади (Ковалевский);\n• **Биогеографические:** эндемики Австралии;\n• **Молекулярные:** единый генетический код, сходство ДНК и белков."],
+["Система животного мира. Деление царства на типы и классы",
+"Царство → тип → класс → отряд → семейство → род → вид (бинарная номенклатура Линнея).\n**Подцарство Одноклеточные:** типы Саркожгутиковые, Споровики, Инфузории.\n**Подцарство Многоклеточные:** Губки, Кишечнополостные, Плоские черви, Круглые черви, Кольчатые черви, Моллюски, Членистоногие, Иглокожие, Хордовые."],
+["Простейшие: общая характеристика, классификация, происхождение, значение",
+"Одноклеточные эукариоты — клетка = целый организм. Движение: ложноножки, жгутики, реснички. Пищеварительные и сократительные вакуоли. Циста в плохих условиях. Деление, есть половой процесс.\n**Классы/типы:** Саркожгутиковые (амёба, фораминиферы, эвглена), Споровики (плазмодий), Инфузории (туфелька).\n**Происхождение:** от древних жгутиковых.\n**Значение:** звено пищевых цепей, мел и известняк (фораминиферы), очистка воды, паразиты (дизентерийная амёба, плазмодий, лямблия, трипаносома, лейшмания)."],
+["Малярийный плазмодий: место в системе, строение, развитие, значение",
+"Подцарство Простейшие, **тип Споровики**. Нет органоидов движения и сократительной вакуоли, паразит.\n**Цикл со сменой хозяев:** окончательный — **комар Анофелес** (половое размножение), промежуточный — **человек**.\nСпорозоиты со слюной → печень (шизогония) → мерозоиты в эритроцитах, разрушают их → приступы лихорадки каждые 48–72 ч → гаметоциты → в комара.\n**Значение:** возбудитель малярии. Профилактика: борьба с комарами, осушение болот, хинин."],
+["Жгутиковые: характеристика, классификация, представители, значение",
+"1 или много жгутиков, постоянная форма тела (пелликула), продольное деление.\n• **Растительные:** эвглена зелёная (хлоропласты, стигма, смешанное питание), вольвокс;\n• **Животные:** трипаносома (сонная болезнь, муха цеце), лейшмания (москиты), лямблия, трихомонада.\n**Значение:** пища зоопланктона, индикаторы загрязнения, паразиты, симбионты термитов. Колониальные (вольвокс) — возможные предки многоклеточных."],
+["Инфузории: характеристика, представители, значение",
+"Самые сложные простейшие: реснички, пелликула, клеточный рот, глотка, порошица, **два ядра** (макронуклеус — обмен веществ, микронуклеус — размножение), 2 сократительные вакуоли, трихоцисты.\nРазмножение — поперечное деление, половой процесс — **конъюгация**.\n**Представители:** туфелька, трубач, сувойка, балантидий (паразит человека).\n**Значение:** корм мальков, очистка воды; инфузории рубца жвачных помогают переваривать клетчатку."],
+["Плоские черви: общая характеристика, классификация, значение",
+"Трёхслойные, двусторонняя симметрия, тело сплющено, **нет полости тела** (паренхима), кожно-мускульный мешок, кишечник слепо замкнут, выделение — протонефридии, нервная — ганглии + стволы, нет кровеносной и дыхательной систем, гермафродиты.\n**Классы:** Ресничные (планария), Сосальщики (печёночный сосальщик), Ленточные (бычий цепень, эхинококк).\n**Значение:** паразиты человека и животных."],
+["Сосальщики: классификация, представители, значение",
+"Тип Плоские черви, класс Сосальщики. Эндопаразиты, **ротовая и брюшная присоски**, нет ресничек, гермафродиты, сложный цикл со сменой хозяев.\n**Печёночный сосальщик:** окончательный хозяин — корова, овца, человек (желчные протоки); промежуточный — **малый прудовик**. Яйцо → мирацидий → спороциста → редии → церкарии → циста на траве.\n**Кошачий сосальщик** — описторхоз (через рыбу).\nПрофилактика: кипятить воду, проваривать рыбу, мыть зелень."],
+["Ленточные черви: место в системе, строение, развитие, значение",
+"Тип Плоские черви, класс Ленточные. Головка (сколекс) с присосками/крючьями, шейка (зона роста), членики с гермафродитной половой системой. **Пищеварительной системы нет** — всасывают пищу всей поверхностью.\n• **Бычий цепень:** окончательный — человек, промежуточный — корова (финны в мышцах);\n• **Свиной цепень** — промежуточный свинья;\n• **Эхинококк:** окончательный — собака, промежуточный — человек и скот (пузыри в печени, лёгких).\nПрофилактика: проваривать мясо, ветконтроль, гигиена."],
+["Первичнополостные (круглые) черви: характеристика, классификация, представители",
+"Трёхслойные, тело круглое в сечении, кутикула, **первичная полость тела**, **сквозной кишечник — впервые анальное отверстие** (ароморфоз), раздельнополые, нет кровеносной и дыхательной систем, нервная — окологлоточное кольцо + стволы.\n**Классы:** Нематоды, Коловратки, Волосатики.\n**Представители:** аскарида, острица, власоглав, трихинелла, галловые нематоды."],
+["Аскарида: место в системе, строение, развитие, значение",
+"Тип Круглые черви, класс Нематоды. До 40 см, самец меньше, хвост загнут. Кутикула, первичная полость, сквозной кишечник. Самка — ~200 тыс. яиц в сутки.\n**Развитие без смены хозяев, с миграцией:** яйца в почве созревают 2–3 недели → с немытыми овощами в кишечник → личинки в кровь → печень, сердце, лёгкие → откашливаются и проглатываются → взрослые в тонком кишечнике.\n**Значение:** аскаридоз (интоксикация, анемия, непроходимость). Профилактика: мыть руки и овощи."],
+["Кольчатые черви. Дождевой червь",
+"**Тип:** тело сегментировано, **вторичная полость (целом)**, **впервые замкнутая кровеносная система**, метанефридии, окологлоточное кольцо + брюшная нервная цепочка, параподии и щетинки.\n**Классы:** Многощетинковые (нереида), Малощетинковые (дождевой червь), Пиявки.\n**Дождевой червь** (класс Малощетинковые): живёт в почве, ест перегной, дышит кожей, гермафродит, перекрёстное оплодотворение, кокон, прямое развитие, регенерация.\n**Значение:** рыхлит почву, образует гумус, корм птиц, вермикомпост."],
+["Моллюски: характеристика, классификация, происхождение, значение",
+"Тело несегментировано: голова, туловище, **нога**; **мантия и раковина**; полость тела редуцирована; кровеносная незамкнутая, сердце; жабры или лёгкое; почки; тёрка (радула).\n• **Брюхоногие:** прудовик, виноградная улитка, слизни;\n• **Двустворчатые:** беззубка, мидии, устрицы (нет головы, фильтраторы);\n• **Головоногие:** осьминог, кальмар, каракатица (развитый мозг и глаза, реактивное движение).\nПроисхождение — от общих с кольчатыми червями предков.\n**Значение:** пища, жемчуг, перламутр, очистка воды, хозяева паразитов, вредители."],
+["Членистоногие: характеристика, классификация, происхождение, значение",
+"Самый многочисленный тип (>1,5 млн видов). **Членистые конечности**, отделы тела, **наружный хитиновый скелет** (линька), смешанная полость тела, незамкнутая кровеносная система с сердцем на спине, жабры/лёгкие/трахеи, брюшная нервная цепочка, фасеточные глаза.\n**Классы:** Ракообразные, Паукообразные, Насекомые (+ Многоножки).\nПроисхождение — от древних кольчатых червей.\n**Значение:** опыление, пища, мёд, шёлк; вредители, переносчики болезней."],
+["Ракообразные: характеристика, классификация, происхождение, значение",
+"Водные (мокрицы — на суше). Головогрудь и брюшко, панцирь с известью, **2 пары усиков**, дыхание **жабрами**, выделение — **зелёные железы**, глаза на стебельках.\n• **Высшие:** десятиногие (речной рак, крабы, креветки, омары), равноногие (мокрицы);\n• **Низшие:** дафния, циклоп, артемия.\n**Значение:** планктон — основа пищевых цепей (криль — корм китов), промысел, корм рыб; циклоп — промежуточный хозяин широкого лентеца."],
+["Паукообразные: характеристика, отряды, происхождение, значение",
+"Головогрудь и брюшко, **6 пар конечностей** (хелицеры, педипальпы, 4 пары ног), **усиков нет**, простые глаза, лёгочные мешки и трахеи, мальпигиевы сосуды, внекишечное пищеварение, паутинные бородавки.\n**Отряды:** Пауки (крестовик, каракурт, тарантул), Скорпионы, Клещи, Сенокосцы, Сольпуги.\nПроисхождение — от древних водных ракоскорпионов.\n**Значение:** уничтожают насекомых; ядовиты (каракурт, скорпион); клещи — переносчики болезней и вредители."],
+["Клещи: место в системе, образ жизни, строение, развитие, значение",
+"Тип Членистоногие, класс Паукообразные, отряд Клещи. Тело цельное, без сегментации, ротовой аппарат — хоботок; у взрослых 4 пары ног, у личинки 3.\n**Образ жизни:** почвенные, растительноядные (паутинный клещ), паразиты (таёжный клещ, чесоточный зудень, варроа).\n**Развитие:** яйцо → личинка → нимфа → имаго.\n**Значение:** переносят клещевой энцефалит, боррелиоз, туляремию; чесотка, аллергия (пылевые клещи), вредители растений и запасов, варроатоз пчёл."],
+["Насекомые: характеристика, классификация, происхождение, значение",
+"Голова, грудь (3 сегмента), брюшко; **3 пары ног**, 1 пара усиков, обычно 2 пары крыльев; ротовые аппараты разные; дыхание **трахеями**; мальпигиевы сосуды.\n**С неполным превращением:** прямокрылые (саранча), таракановые, стрекозы, клопы, тля, вши.\n**С полным:** жесткокрылые (жуки), чешуекрылые (бабочки), перепончатокрылые (пчёлы, муравьи), двукрылые (мухи, комары), блохи.\nПроисхождение — от древних многоножкообразных.\n**Значение:** опыление, мёд, шёлк; вредители; переносчики малярии, чумы, тифа."],
+["Пчела медоносная: место в системе, строение, развитие, значение",
+"Тип Членистоногие, класс Насекомые, **отряд Перепончатокрылые**.\n**Семья:** матка (до 2000 яиц в сутки), рабочие пчёлы (недоразвитые самки), трутни (самцы из неоплодотворённых яиц — партеногенез).\n**Строение:** грызуще-лижущий ротовой аппарат, 2 пары крыльев, корзиночки на задних ногах, восковые железы, жало — видоизменённый яйцеклад.\n**Развитие** с полным превращением: яйцо → личинка → куколка → имаго.\n**Значение:** мёд, воск, прополис, яд, маточное молочко; опыление культур."],
+["Характеристика хордовых, их классификация",
+"**Признаки:** хорда (у позвоночных — позвоночник), нервная трубка на спинной стороне, жаберные щели в глотке (у наземных — у зародыша), сердце на брюшной стороне, вторичноротые.\n**Подтипы:** Бесчерепные (ланцетник), Оболочники (асцидии), Позвоночные — Круглоротые, Хрящевые и Костные рыбы, Земноводные, Пресмыкающиеся, Птицы, Млекопитающие."],
+["Надкласс Рыбы, строение, классификация. Хрящевые рыбы",
+"**Рыбы:** обтекаемое тело, чешуя, плавники, жабры, **2-камерное сердце, 1 круг кровообращения** (венозная кровь), холоднокровные, боковая линия.\n**Классы:** Хрящевые и Костные.\n**Хрящевые:** хрящевой скелет, нет плавательного пузыря и жаберных крышек (5–7 жаберных щелей), плакоидная чешуя, рот снизу, внутреннее оплодотворение.\n**Представители:** акулы (белая, китовая, катран), скаты (электрический, хвостокол, манта), химеры."],
+["Костные рыбы, понятие о рыбоводстве",
+"Костный скелет, **жаберные крышки, плавательный пузырь**, костная чешуя, наружное оплодотворение, икра.\n• **Лучепёрые:** хрящекостные — осетровые (осётр, белуга, стерлядь); костистые — сельдевые, лососёвые, карповые, окунёвые, тресковые;\n• **Лопастепёрые:** кистепёрые (латимерия), двоякодышащие.\n**Рыбоводство:** прудовое (карп, толстолобик, белый амур), заводское разведение ценных пород (осётр, лосось) с выпуском молоди, садки, аквакультура, зарыбление."],
+["Земноводные: характеристика, классификация, происхождение, значение",
+"Первые наземные позвоночные, водно-наземный образ жизни. Голая слизистая кожа (участвует в дыхании), пятипалые конечности, шейный и крестцовый отделы; мешковидные лёгкие + кожа; **3-камерное сердце, 2 круга, смешанная кровь**; холоднокровные. Размножение в воде, наружное оплодотворение, метаморфоз (головастик похож на рыбу).\n**Отряды:** Бесхвостые (лягушки, жабы), Хвостатые (тритоны, саламандры), Безногие (червяги).\nПроисхождение — от кистепёрых рыб (ихтиостега, девон).\n**Значение:** уничтожают насекомых, пища других животных, лабораторные объекты."],
+["Рептилии: характеристика, классификация, происхождение, значение",
+"Первые настоящие наземные позвоночные. Сухая кожа с роговыми чешуями, линька; только лёгочное дыхание, ячеистые лёгкие, грудная клетка; **3-камерное сердце с неполной перегородкой** (у крокодилов 4-камерное); холоднокровные. Внутреннее оплодотворение, яйца с оболочками (амнион) и скорлупой, прямое развитие.\n**Отряды:** Чешуйчатые (ящерицы, змеи), Черепахи, Крокодилы, Клювоголовые (гаттерия).\nПроисхождение — от стегоцефалов; мезозой — эра динозавров.\n**Значение:** уничтожают грызунов и насекомых, змеиный яд — лекарства, кожа; ядовитые змеи опасны."],
+["Птицы: характеристика, классификация, происхождение, значение",
+"Перья, крылья, лёгкие полые кости, **киль**, нет зубов, клюв; **двойное дыхание** (воздушные мешки); **4-камерное сердце**, кровь не смешивается; **теплокровные** (40–42°); нет мочевого пузыря, один яичник. Яйца со скорлупой, насиживание; выводковые и птенцовые.\n**Классификация:** Бескилевые (страусы, киви), Пингвины, Килегрудые.\nПроисхождение — от древних рептилий, переходная форма — **археоптерикс**.\n**Значение:** уничтожают вредителей, опыление, семена; домашняя птица — мясо, яйца, пух."],
+["Отряды килегрудых птиц, хозяйственно важные представители",
+"• **Курообразные** — курица, индейка, фазан, тетерев, перепел (мясо, яйца);\n• **Гусеобразные** — утки, гуси, лебеди (мясо, пух; гага);\n• **Голубеобразные** — сизый и почтовый голубь;\n• **Воробьинообразные** — самый большой отряд, уничтожают насекомых;\n• **Дятлообразные** — «санитары леса»;\n• **Соколообразные и Совообразные** — регулируют численность грызунов;\n• Аистообразные, Журавлеобразные, Ржанкообразные (чайки)."],
+["Млекопитающие: характеристика, классификация, значение",
+"Волосяной покров; потовые, сальные, **млечные** железы; живорождение и плацента; дифференцированные зубы; **диафрагма**; 4-камерное сердце, безъядерные эритроциты; теплокровные; развитая кора полушарий; **7 шейных позвонков**; наружное ухо.\n**Классификация:** Первозвери (утконос, ехидна — откладывают яйца), Сумчатые (кенгуру, коала), Плацентарные.\nПроисхождение — от зверозубых рептилий.\n**Значение:** скот (мясо, молоко, шерсть), пушнина, лабораторные; грызуны — вредители и переносчики болезней."],
+["Отряды плацентарных млекопитающих, хозяйственно важные представители",
+"Насекомоядные (ёж, крот), Рукокрылые (летучие мыши), Грызуны (белка, бобр, ондатра), Зайцеобразные (заяц, кролик), **Хищные** (волк, лиса, медведь, соболь, норка, песец — пушнина), Ластоногие (тюлени, моржи), Китообразные (киты, дельфины), **Парнокопытные** (корова, овца, коза, свинья, верблюд, марал, сайгак — основа животноводства), **Непарнокопытные** (лошадь — мясо, кумыс; осёл, носорог), Хоботные (слоны), Приматы."],
+["Системы органов многоклеточных животных и их функции",
+"• **Покровная** — защита, терморегуляция;\n• **Опорно-двигательная** — опора, движение;\n• **Пищеварительная** — переваривание и всасывание;\n• **Дыхательная** — газообмен;\n• **Кровеносная** — транспорт веществ;\n• **Выделительная** — удаление продуктов обмена, водно-солевой баланс;\n• **Нервная и органы чувств** — регуляция, связь со средой;\n• **Эндокринная** — гормоны;\n• **Половая** — размножение;\n• **Иммунная** — защита."],
+["Пищеварение у животных. Эволюция пищеварительной системы",
+"**Пищеварение** — механическая и ферментативная обработка пищи: белки → аминокислоты, жиры → глицерин и жирные кислоты, углеводы → глюкоза. Даёт энергию и строительный материал.\n**Виды:** внутриклеточное (простейшие, губки), полостное, пристеночное, внекишечное (пауки).\n**Эволюция:** пищеварительные вакуоли → кишечная полость с одним ртом (кишечнополостные) → слепой кишечник (плоские) → **сквозной кишечник** (круглые) → отделы кишечника (кольчатые) → пищеварительные железы (моллюски, членистоногие) → зубы, желудок, печень, поджелудочная (позвоночные); у птиц зоб и мускульный желудок, у жвачных 4-камерный желудок."],
+["Эволюция опорно-двигательной системы у животных",
+"**Беспозвоночные:** ложноножки, жгутики, реснички → кожно-мускульные клетки (кишечнополостные) → кожно-мускульный мешок (черви) → параподии (кольчатые) → раковина и нога (моллюски) → **наружный хитиновый скелет** и членистые конечности (членистоногие).\n**Хордовые:** хорда (ланцетник) → **внутренний скелет**: хрящевой → костный. Позвоночник усложняется: рыбы — туловищный и хвостовой отделы; земноводные + шейный и крестцовый; рептилии + грудной и поясничный, грудная клетка; млекопитающие — 7 шейных. Плавники → пятипалые конечности."],
+["Эволюция кровеносной системы у животных",
+"Нет у простейших, кишечнополостных, плоских и круглых червей.\n• **Кольчатые** — впервые, **замкнутая** (спинной и брюшной сосуды);\n• **Моллюски, членистоногие** — **незамкнутая**, есть сердце;\n• **Ланцетник** — замкнутая, без сердца;\n• **Рыбы** — 2-камерное сердце, 1 круг;\n• **Земноводные** — 3-камерное, 2 круга, смешанная кровь;\n• **Рептилии** — 3-камерное с неполной перегородкой;\n• **Птицы и млекопитающие** — **4-камерное**, кровь не смешивается → теплокровность."],
+["Эволюция дыхательной системы у животных",
+"**Беспозвоночные:** вся поверхность тела (простейшие, черви) → жабры (многощетинковые, моллюски, раки) → лёгкое (наземные улитки) → лёгочные мешки и трахеи (пауки) → **трахеи** (насекомые).\n**Позвоночные:** жабры (рыбы) → мешковидные лёгкие + кожа (земноводные) → ячеистые лёгкие и грудная клетка (рептилии) → губчатые лёгкие + воздушные мешки, двойное дыхание (птицы) → **альвеолярные лёгкие и диафрагма** (млекопитающие).\nТенденция — увеличение дыхательной поверхности."],
+["Эволюция нервной системы и органов чувств, её основные функции",
+"Простейшие — нет (раздражимость) → **диффузная** (кишечнополостные) → ганглии и стволы (плоские) → окологлоточное кольцо и стволы (круглые) → **брюшная нервная цепочка** (кольчатые, членистоногие) → разбросанно-узловая, у головоногих «мозг» → **трубчатая** у хордовых: головной и спинной мозг.\nМозг позвоночных — 5 отделов; у рыб развит средний мозг, у птиц мозжечок, у млекопитающих — **кора с извилинами**.\n**Органы чувств:** глазок → фасеточные глаза → камерные; ухо: внутреннее (рыбы) → + среднее (амфибии) → + наружное (млекопитающие).\n**Функции:** связь со средой, регуляция органов, рефлексы, поведение."],
+["Функция органов выделения. Их эволюция у беспозвоночных",
+"**Функция:** удаление продуктов обмена (аммиак, мочевина, мочевая кислота), лишней воды и солей, постоянство внутренней среды.\n**Эволюция:** сократительные вакуоли (простейшие) → поверхность тела (губки, кишечнополостные) → **протонефридии** (плоские) → кожные железы (круглые) → **метанефридии** (кольчатые) → почки (моллюски) → **зелёные железы** (раки) → **мальпигиевы сосуды** (пауки, насекомые)."],
+["Эволюция размножения и оплодотворения у позвоночных. Анамнии и амниоты",
+"Рыбы — в основном наружное оплодотворение, много икры, нет заботы → земноводные — наружное в воде, метаморфоз → рептилии — **внутреннее**, яйца с оболочками на суше → птицы — яйцо со скорлупой, насиживание → млекопитающие — живорождение, плацента, молоко.\nТенденция: внутреннее оплодотворение, меньше потомков, больше заботы.\n**Анамнии** (круглоротые, рыбы, амфибии) — нет амниона, развитие в воде.\n**Амниоты** (рептилии, птицы, млекопитающие) — оболочки зародыша: **амнион**, хорион, аллантоис; развитие на суше, внутреннее оплодотворение."],
+["Место и роль животных в природных сообществах. Принципы охраны животных",
+"**Роль:** консументы I–III порядков, разложение органики (черви, жуки), круговорот веществ и поток энергии, опыление, распространение семян, почвообразование, регуляция численности (хищник — жертва), очистка воды фильтраторами.\n**Принципы охраны:** сохранение мест обитания, регулирование охоты и промысла, борьба с браконьерством, заповедники и нацпарки, разведение в неволе и реинтродукция (кулан, сайгак), борьба с загрязнением, Красные книги, конвенции (СИТЕС)."],
+["Охрана фауны. Красные книги",
+"**Охрана фауны:** законы (в РК — «Об охране, воспроизводстве и использовании животного мира»), заповедники (Аксу-Жабаглы — 1926, Наурзумский, Коргалжынский, Алматинский), нацпарки (Иле-Алатауский, Бурабай, Алтын-Эмель, Чарын), зоопарки, питомники.\n**Красная книга** — список редких и исчезающих видов с мерами охраны. МСОП — с 1960-х; СССР — 1978; Казахстан — первое издание 1978.\n**Категории:** I — исчезающие, II — сокращающиеся, III — редкие, IV — неопределённые, V — восстановленные. «Чёрные страницы» — вымершие.\n**Примеры РК:** ирбис, архар, джейран, кулан, тугайный олень, фламинго, дрофа, балобан, беркут."]
+];
+
+const LOVE = ["моя принцесса","моя радость","солнышко моё","ты моя клубничка","умничка","ты моё счастье","ты такая молодчинка","ты мой котёночек","ты моя милая девочка","ты моё сокровище","ты моя умная девочка"];
+const PRAISE = [
+  "Ты прошла весь круг, моя принцесса 👑","Умничка моя! Я тобой горжусь 💗","Солнышко моё, это было великолепно ☀️",
+  "Ты моя клубничка и самая умная 🍓","Ты такая молодчинка, котёночек 🐱","Ты моё счастье и будущая отличница 🌸",
+  "Моё сокровище справилось! 💎","Моя милая девочка — гений биологии 🧬","Радость моя, ещё чуть-чуть и тест твой 🎀"
+];
+const MINI = ["умничка 💗","клубничка 🍓","молодчинка ✨","котёночек 🐾","солнышко ☀️","принцесса 👑","радость моя 🌸","сокровище 💎","умная девочка 🧠"];
+
+const KEY = "karina-bio-v1";
+let S = JSON.parse(localStorage.getItem(KEY) || "null") || {};
+S.stats = S.stats || {};
+S.set = Object.assign({order:"seq",side:"qa",filter:"all",from:1,to:60,marathon:false,timer:false,hideNum:false,limit:false}, S.set||{});
+S.rounds = S.rounds||0; S.total = S.total||0;
+const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+
+let queue=[], pos=0, flipped=false, sideNow="qa", round={k:0,a:0,u:0}, history=[], tmr=null, tLeft=0;
+const $ = id => document.getElementById(id);
+const md = t => t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+const shuffle = a => { for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]} return a; };
+const st = i => (S.stats[i]||{}).s;
+
+function buildQueue(){
+  const f=Math.max(1,Math.min(60,+S.set.from||1)), t=Math.max(f,Math.min(60,+S.set.to||60));
+  let ids=[]; for(let i=f-1;i<t;i++) ids.push(i);
+  const F=S.set.filter;
+  if(F==="u") ids=ids.filter(i=>st(i)==="u");
+  if(F==="ua") ids=ids.filter(i=>st(i)==="u"||st(i)==="a");
+  if(F==="new") ids=ids.filter(i=>!st(i));
+  const O=S.set.order;
+  if(O==="rand") shuffle(ids);
+  if(O==="rev") ids.reverse();
+  if(O==="hard"){ const w={u:0,a:1,undefined:2,k:3}; shuffle(ids); ids.sort((x,y)=>w[st(x)]-w[st(y)]); }
+  if(S.set.limit) ids=ids.slice(0,10);
+  return ids;
+}
+
+function start(){
+  queue=buildQueue(); pos=0; history=[]; round={k:0,a:0,u:0};
+  if(!queue.length){ toast("тут пусто, котёночек — выбери другие карточки 🐾"); $("ftext").textContent="Нет карточек под этот фильтр 🌷"; $("btext").textContent=""; $("pos").textContent="0 / 0"; return; }
+  show();
+}
+
+function show(){
+  const i=queue[pos]; flipped=false; $("card").classList.remove("flip");
+  const S2=S.set.side; sideNow = S2==="mix" ? (Math.random()<.5?"qa":"aq") : S2;
+  const num = S.set.hideNum ? "" : "№"+(i+1);
+  const [q,a]=QA[i];
+  setTimeout(()=>{ // меняем содержимое когда карточка уже повернулась лицом
+    if(sideNow==="qa"){
+      $("ftag").textContent=(num?num+" · ":"")+"вопрос"; $("ftext").innerHTML=md(q);
+      $("btag").textContent="ответ"; $("bq").innerHTML=""; $("btext").innerHTML=md(a);
+    }else{
+      $("ftag").textContent=(num?num+" · ":"")+"угадай вопрос по ответу";
+      $("ftext").innerHTML='<div class="atext" style="text-align:left;font-size:15px">'+md(a)+'</div>';
+      $("btag").textContent="это был вопрос"; $("bq").innerHTML=md(q); $("btext").innerHTML="";
+    }
+    $("btext").scrollTop=0;
+  }, flippedPrev?160:0);
+  flippedPrev=false;
+  $("fdot").textContent={k:"💚",a:"🧡",u:"❤️"}[st(i)]||"";
+  $("pos").textContent=(pos+1)+" / "+queue.length;
+  startTimer();
+}
+let flippedPrev=false;
+
+function flip(){ flipped=!flipped; $("card").classList.toggle("flip",flipped); if(flipped) stopTimer(); }
+
+function startTimer(){
+  stopTimer(); if(!S.set.timer){ $("timer").textContent=""; return; }
+  tLeft=25; $("timer").textContent="⏱"+tLeft;
+  tmr=setInterval(()=>{ tLeft--; $("timer").textContent="⏱"+tLeft; if(tLeft<=0){ stopTimer(); if(!flipped) flip(); toast("время вышло, ничего страшного 💗"); } },1000);
+}
+function stopTimer(){ clearInterval(tmr); tmr=null; if(S.set.timer && tLeft>0) $("timer").textContent="⏱"+tLeft; }
+
+function mark(m, ev){
+  if(!queue.length) return;
+  const i=queue[pos];
+  const r=S.stats[i]||(S.stats[i]={k:0,a:0,u:0});
+  r[m]++; r.s=m; S.total++; round[m]++; save();
+  history.push(pos);
+  if(m==="k"){ hearts(ev); if(Math.random()<.45) toast(MINI[Math.random()*MINI.length|0]); }
+  if(S.set.marathon && m!=="k"){
+    const at = Math.min(queue.length, pos+3+(Math.random()*4|0));
+    queue.splice(at,0,i);
+  }
+  renderStats();
+  next();
+}
+function next(){
+  flippedPrev=flipped;
+  if(pos+1>=queue.length){ finish(); return; }
+  pos++; show();
+}
+function finish(){
+  stopTimer(); S.rounds++; save(); renderStats();
+  const tot=round.k+round.a+round.u;
+  $("mtitle").textContent=PRAISE[Math.random()*PRAISE.length|0];
+  const pct = tot? Math.round(round.k/tot*100):0;
+  $("mtext").textContent = pct>=80 ? "Почти всё знаешь, "+pick(LOVE)+"! Тест будет твой 💯"
+     : pct>=50 ? "Уже больше половины, "+pick(LOVE)+"! Ещё кружочек — и будет идеально 🌷"
+     : "Ты молодчинка, что занимаешься, "+pick(LOVE)+". Каждый круг делает тебя умнее 💗";
+  $("mres").innerHTML=`<span style="background:#c8f1e0">💚 ${round.k}</span><span style="background:#ffe0c2">🧡 ${round.a}</span><span style="background:#ffd0d7">❤️ ${round.u}</span>`;
+  const bad = tot>0 && pct<50;
+  $("modal").classList.toggle("bad",bad);
+  $("mbubble").style.display = bad ? "" : "none";
+  const mc=$("mcat"); mc.style.display=""; mc.classList.toggle("cut",bad);
+  mc.src = bad ? "img/cat-meow.png" : "img/bg/cat"+(1+Math.random()*10|0)+".png"; mc.classList.add("cut");
+  if(bad){ $("mtitle").textContent="Кошка недовольна, но я тобой горжусь 💗"; meow(); }
+  $("modal").classList.add("show"); confetti();
+}
+const pick=a=>a[Math.random()*a.length|0];
+
+function renderStats(){
+  let k=0,a=0,u=0;
+  for(let i=0;i<60;i++){ const s=st(i); if(s==="k")k++; else if(s==="a")a++; else if(s==="u")u++; }
+  $("ck").textContent=k;$("ca").textContent=a;$("cu").textContent=u;$("cn").textContent=60-k-a-u;
+  $("pk").style.width=k/60*100+"%";$("pa").style.width=a/60*100+"%";$("pu").style.width=u/60*100+"%";
+  $("rounds").textContent=S.rounds; $("total").textContent=S.total;
+  const L=$("list"); L.innerHTML="";
+  for(let i=0;i<60;i++){ const b=document.createElement("button"); b.textContent=i+1; b.className=st(i)||""; b.title=QA[i][0];
+    b.onclick=()=>{ queue=[i]; pos=0; round={k:0,a:0,u:0}; show(); window.scrollTo({top:$("card").offsetTop-90,behavior:"smooth"}); }; L.appendChild(b); }
+}
+
+function syncChips(){
+  document.querySelectorAll(".chip[data-g]").forEach(c=>c.classList.toggle("on",S.set[c.dataset.g]===c.dataset.v));
+  document.querySelectorAll(".chip[data-t]").forEach(c=>c.classList.toggle("on",!!S.set[c.dataset.t]));
+  $("from").value=S.set.from; $("to").value=S.set.to;
+}
+document.querySelectorAll(".chip[data-g]").forEach(c=>c.onclick=()=>{ S.set[c.dataset.g]=c.dataset.v; save(); syncChips(); start(); });
+document.querySelectorAll(".chip[data-t]").forEach(c=>c.onclick=()=>{ S.set[c.dataset.t]=!S.set[c.dataset.t]; save(); syncChips(); start(); });
+const setRange=(f,t)=>{ S.set.from=f; S.set.to=t; save(); syncChips(); start(); };
+$("r1").onclick=()=>setRange(1,20); $("r2").onclick=()=>setRange(21,40); $("r3").onclick=()=>setRange(41,60);
+$("from").onchange=$("to").onchange=()=>setRange(+$("from").value,+$("to").value);
+$("start").onclick=()=>{ S.set.order="rand"; if(S.set.side==="qa") S.set.side="mix"; save(); syncChips(); start(); toast("перемешала, удачи солнышко 🍀"); };
+$("reset").onclick=()=>{ if(confirm("Сбросить всю статистику?")){ S.stats={}; S.rounds=0; S.total=0; save(); renderStats(); start(); } };
+
+document.querySelectorAll(".mark").forEach(b=>b.onclick=()=>swipeOut(b.dataset.m));
+$("skip").onclick=()=>{ if(queue.length){ flippedPrev=flipped; if(pos+1<queue.length){history.push(pos);pos++;show();} else finish(); } };
+$("prev").onclick=()=>{ if(history.length){ flippedPrev=flipped; pos=history.pop(); show(); } };
+$("again").onclick=()=>{ $("modal").classList.remove("show"); start(); };
+$("errs").onclick=()=>{ $("modal").classList.remove("show"); S.set.filter="ua"; S.set.marathon=true; save(); syncChips(); start(); };
+document.addEventListener("keydown",e=>{
+  if($("modal").classList.contains("show")){ if(e.key==="Enter"){ $("again").click(); } return; }
+  if(e.target.tagName==="INPUT" || $("viewCards").hidden) return;
+  if(e.code==="Space"){ e.preventDefault(); flip(); }
+  else if(e.key==="1"||e.key==="ArrowLeft"){ e.preventDefault(); swipeOut("u"); }
+  else if(e.key==="3"||e.key==="ArrowDown"){ e.preventDefault(); swipeOut("k"); }
+  else if(e.key==="ArrowUp"){ e.preventDefault(); swipeOut("n"); }
+  else if(e.key==="2"||e.key==="ArrowRight"){ e.preventDefault(); swipeOut("a"); }
+});
+
+function toast(t){ const el=$("toast"); el.textContent=t; el.classList.add("show"); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove("show"),1500); }
+function hearts(ev){
+  const x=ev&&ev.clientX?ev.clientX:innerWidth/2, y=ev&&ev.clientY?ev.clientY:innerHeight*.7;
+  for(let n=0;n<8;n++){ const h=document.createElement("div"); h.className="heart"; h.textContent=pick(["💗","💖","🌸","✨","🍓"]);
+    h.style.left=x+"px"; h.style.top=y+"px"; h.style.setProperty("--x",(Math.random()*160-80)+"px"); h.style.setProperty("--y",(-60-Math.random()*120)+"px");
+    document.body.appendChild(h); setTimeout(()=>h.remove(),1200); }
+}
+function confetti(){
+  for(let n=0;n<40;n++){ const h=document.createElement("div"); h.className="heart"; h.textContent=pick(["💗","💖","🌸","✨","🍓","🐱","🎀","⭐"]);
+    h.style.left=Math.random()*innerWidth+"px"; h.style.top=innerHeight*.55+"px";
+    h.style.setProperty("--x",(Math.random()*200-100)+"px"); h.style.setProperty("--y",(-200-Math.random()*300)+"px");
+    h.style.animationDuration=(1+Math.random())+"s"; document.body.appendChild(h); setTimeout(()=>h.remove(),2100); }
+}
+(function bg(){ const b=$("bg"); const items=["💗","🐾","🌸","🍓","✨","🎀","💕"];
+  const cats=[...Array(10)].map((_,i)=>"img/bg/cat"+(i+1)+".png").concat(["img/cat-sit.png","img/cat-meow.png"]);
+  const small=innerWidth<600, N=small?10:14;
+  const F=small?4:5;
+  for(let n=0;n<N+F;n++){ const f=document.createElement("div"); const front=n>=N; f.className=front?"fc-front":"fc";
+    const w=(small?58:80)+Math.random()*(small?40:60);
+    f.style.width=w+"px"; f.style.left=(Math.random()*100-4)+"%";
+    const d=18+Math.random()*16; f.style.animationDuration=d+"s"; f.style.animationDelay=(-(n/N)*d - Math.random()*3)+"s";
+    const im=new Image(); im.src=cats[n%cats.length]; im.alt=""; im.style.animationDuration=(1.6+Math.random()*1.6)+"s";
+    if(front){ f.style.width=(small?48:62)+Math.random()*22+"px"; f.style.animationDuration=(13+Math.random()*9)+"s"; f.style.animationDelay=(-((n-N)/F)*20-Math.random()*4)+"s"; }
+    f.appendChild(im); (front?document.body:b).appendChild(f); }
+  for(let n=0;n<10;n++){ const s=document.createElement("span"); s.textContent=pick(items); s.style.left=Math.random()*100+"%";
+    s.style.animationDuration=(12+Math.random()*16)+"s"; s.style.animationDelay=(-Math.random()*20)+"s"; s.style.fontSize=(16+Math.random()*18)+"px"; b.appendChild(s); } })();
+$("greet").textContent = pick(LOVE)+", у тебя всё получится 💗";
+$("mcat").onerror=function(){ if(!this.src.endsWith("img/cat-sit.png")){ this.classList.add("cut"); this.src="img/cat-sit.png"; } };
+function meow(){ try{ const C=new (window.AudioContext||window.webkitAudioContext)(); [0,.38,.76,1.14].forEach(t=>{
+  const o=C.createOscillator(), g=C.createGain(); o.type="triangle"; o.connect(g); g.connect(C.destination);
+  const s=C.currentTime+t; o.frequency.setValueAtTime(520,s); o.frequency.linearRampToValueAtTime(900,s+.1); o.frequency.linearRampToValueAtTime(420,s+.3);
+  g.gain.setValueAtTime(0,s); g.gain.linearRampToValueAtTime(.18,s+.04); g.gain.linearRampToValueAtTime(0,s+.32); o.start(s); o.stop(s+.33); }); }catch(e){} }
+
+/* ---------- свайпы ---------- */
+const drag=$("drag"), LBL={u:$("slu"),a:$("sla"),k:$("slk"),n:$("sln")};
+let sx=0,sy=0,dx=0,dy=0,down=false,busy=false;
+const dirOf=(x,y)=> Math.abs(x)>Math.abs(y) ? (x<0?"u":"a") : (y>0?"k":"n");
+function setDrag(x,y){
+  drag.style.transform=`translate(${x}px,${y}px) rotate(${x/18}deg)`;
+  const d=dirOf(x,y), p=Math.min(1,Math.hypot(x,y)/110);
+  for(const k in LBL) LBL[k].style.opacity = k===d ? p : 0;
+}
+drag.addEventListener("pointerdown",e=>{ if(busy||!queue.length) return; down=true; sx=e.clientX; sy=e.clientY; dx=dy=0; drag.classList.remove("snap"); drag.setPointerCapture(e.pointerId); });
+drag.addEventListener("pointermove",e=>{ if(!down) return; const nx=e.clientX-sx, ny=e.clientY-sy;
+  dx=nx; dy=ny; setDrag(dx,dy); });
+const endDrag=()=>{ if(!down) return; down=false;
+  const d=dirOf(dx,dy), dist=Math.hypot(dx,dy);
+  if(Math.hypot(dx,dy)<8){ resetDrag(); flip(); return; }
+  if(d && dist>90){ swipeOut(d); } else resetDrag(); };
+drag.addEventListener("pointerup",endDrag); drag.addEventListener("pointercancel",endDrag);
+function resetDrag(){ drag.classList.add("snap"); drag.style.transform=""; for(const k in LBL) LBL[k].style.opacity=0; }
+function swipeOut(m){
+  if(busy||!queue.length||$("modal").classList.contains("show")) return; busy=true;
+  const W=innerWidth, to={u:`translate(${-W}px,40px) rotate(-25deg)`, a:`translate(${W}px,40px) rotate(25deg)`, k:`translate(0,${innerHeight}px) rotate(4deg)`, n:`translate(0,${-innerHeight}px) rotate(-4deg)`}[m];
+  for(const k in LBL) LBL[k].style.opacity = k===m?1:0;
+  drag.classList.remove("snap"); drag.classList.add("fly"); drag.style.transform=to; drag.style.opacity=0;
+  setTimeout(()=>{
+    const card=$("card"); card.style.transition="none"; card.classList.remove("flip"); flipped=false; flippedPrev=false;
+    if(m==='n'){ if(pos+1<queue.length){ history.push(pos); pos++; show(); } else finish(); } else mark(m,null);
+    drag.classList.remove("fly"); drag.style.transform="scale(.85)"; for(const k in LBL) LBL[k].style.opacity=0;
+    void drag.offsetWidth; card.style.transition="";
+    drag.classList.add("snap"); drag.style.transform=""; drag.style.opacity=1;
+    setTimeout(()=>busy=false,120);
+  },260);
+}
+
+/* ---------- котик с подарком + копилка ---------- */
+const pawbox=$("pawbox"), paw=$("paw"), gift=$("rgift"); let pawOn=false, pawT=null, prize=0;
+S.bank=S.bank||0;
+const rub=n=>n.toLocaleString("ru-RU")+" ₽";
+$("bankSum").textContent=rub(S.bank);
+function renderBank(){
+  const H=S.hist||[];
+  $("bankBig").textContent=rub(S.bank); $("bankN").textContent=H.length;
+  $("bankMax").textContent=H.length?rub(Math.max(...H.map(h=>h.s))):"—";
+  $("hist").innerHTML=H.map(h=>{ const d=new Date(h.d); return `<li><span>🎁 ${d.toLocaleDateString("ru-RU",{day:"numeric",month:"short"})}, ${d.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})}</span><b>+${rub(h.s)}</b></li>`; }).join("") || '<li style="justify-content:center;opacity:.6">пока пусто — лови подарок 🎁</li>';
+}
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===t));
+  const bank=t.dataset.view==="bank"; $("viewCards").hidden=bank; $("viewBank").hidden=!bank; renderBank();
+});
+renderBank();
+function pawShow(){
+  if(document.hidden || document.querySelector(".modal.show")) return pawLater();
+  const W=pawbox.offsetWidth, X=innerWidth, Y=innerHeight;
+  const rx=W/2+10+Math.random()*Math.max(1,X-W-20), ry=W/2+70+Math.random()*Math.max(1,Y-W-140);
+  // 8 мест: 4 стороны в случайной точке + 4 угла
+  const P=pick([[rx,0,0],[rx,Y,180],[0,ry,-90],[X,ry,90],[0,0,-45],[X,0,45],[0,Y,-135],[X,Y,135]]);
+  pawbox.style.transform=`translate(${P[0]}px,${P[1]}px) translateX(-50%) rotate(${P[2]+(Math.random()*16-8)}deg)`;
+  paw.style.transition="none"; paw.classList.remove("show"); void paw.offsetWidth; paw.style.transition="";
+  paw.classList.add("show"); pawOn=true;
+  pawT=setTimeout(()=>{ paw.classList.remove("show"); pawOn=false; pawLater(); },1000+Math.random()*250);  // ~1,5 сек вместе с выездом
+}
+function pawLater(){ clearTimeout(pawLater.t); pawLater.t=setTimeout(pawShow, 30000+Math.random()*50000); }
+/* подарок спрятан и выпрыгивает в случайном месте экрана */
+let giftOn=false, giftT=null;
+function giftShow(){
+  if(document.hidden || document.querySelector(".modal.show")) return giftLater();
+  const size=20+Math.random()*16;
+  gift.style.fontSize=size+"px"; gift.style.setProperty("--r",(Math.random()*50-25)+"deg");
+  gift.style.left=(20+Math.random()*(innerWidth-40))+"px"; gift.style.top=(20+Math.random()*(innerHeight-40))+"px";
+  // большие суммы — редкость: 100–200 часто, 500+ ~19%, 1000 ~1%
+  prize=100+50*Math.min(18,Math.floor(19*Math.random()**4));
+  gift.classList.add("show"); giftOn=true;
+  giftT=setTimeout(()=>{ gift.classList.remove("show"); giftOn=false; giftLater(); },850+Math.random()*450);
+}
+function giftLater(){ clearTimeout(giftLater.t); giftLater.t=setTimeout(giftShow, 40000+Math.random()*70000); }
+giftLater.t=setTimeout(giftShow, 20000+Math.random()*40000);
+gift.addEventListener("pointerdown",e=>{ e.preventDefault(); e.stopPropagation(); if(!giftOn) return; giftOn=false; clearTimeout(giftT);
+  gift.classList.remove("show"); S.wins=(S.wins||0)+1; save();
+  $("winSum").textContent="+"+rub(prize); $("winTotal").textContent=rub(S.bank+prize);
+  $("win").classList.add("show"); confetti(); });
+$("winOk").onclick=e=>{ $("win").classList.remove("show"); const r=e.target.getBoundingClientRect(); toBank(prize, r.left+r.width/2, r.top); giftLater(); };
+function toBank(sum,x,y){
+  const B=$("bank").getBoundingClientRect(), tx=B.right-50, ty=B.top+8, N=14, from=S.bank;
+  S.hist=S.hist||[]; S.hist.unshift({d:Date.now(),s:sum}); S.hist=S.hist.slice(0,100);
+  let done=0;
+  S.bank+=sum; save(); renderBank();
+  for(let i=0;i<N;i++){
+    const h=document.createElement("div"); h.className="flyheart"; h.textContent=pick(["💗","💖","💕","💸","🪙"]); document.body.appendChild(h);
+    const mx=(x+tx)/2+(Math.random()*240-120), my=Math.min(y,ty)-60-Math.random()*120;
+    const an=h.animate([{transform:`translate(${x}px,${y}px) scale(.6)`,opacity:0},{transform:`translate(${mx}px,${my}px) scale(1.3)`,opacity:1,offset:.45},{transform:`translate(${tx}px,${ty}px) scale(.5)`,opacity:.9}],
+      {duration:900+Math.random()*300,delay:i*90,easing:"ease-in-out",fill:"forwards"});
+    an.onfinish=()=>{ h.remove(); const k=$("bank"); k.classList.remove("bump"); void k.offsetWidth; k.classList.add("bump");
+      done++; $("bankSum").textContent=rub(Math.round((from+sum*done/N)/10)*10); };
+  }
+}
+pawLater.t=setTimeout(pawShow, 25000+Math.random()*25000);
+
+syncChips(); renderStats(); start();
+</script>
+</body>
+</html>
