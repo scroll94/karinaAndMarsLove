@@ -636,7 +636,33 @@ function confetti(){
     s.style.animationDuration=(12+Math.random()*16)+"s"; s.style.animationDelay=(-Math.random()*20)+"s"; s.style.fontSize=(16+Math.random()*18)+"px"; b.appendChild(s); } })();
 $("greet").textContent = pick(LOVE)+", у тебя всё получится 💗";
 $("mcat").onerror=function(){ if(!this.src.endsWith("img/cat-sit.png")){ this.classList.add("cut"); this.src="img/cat-sit.png"; } };
-function meow(){ try{ const C=new (window.AudioContext||window.webkitAudioContext)(); [0,.38,.76,1.14].forEach(t=>{
+/* звук: браузер разрешает его только после первого касания страницы */
+let AC=null;
+function audio(){ if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return null; } } if(AC.state==="suspended") AC.resume(); return AC; }
+["pointerdown","keydown","touchstart"].forEach(t=>addEventListener(t,()=>audio(),{passive:true}));
+// колокольчик на ошейнике: несколько быстрых металлических «дзинь»
+function jingle(){
+  const C=audio(); if(!C||C.state!=="running") return;
+  const out=C.createGain(); out.gain.value=.22; out.connect(C.destination);
+  let t=C.currentTime+.02;
+  const hits=5+(Math.random()*4|0);
+  for(let h=0;h<hits;h++){
+    const f0=2500+Math.random()*700, vol=(h===0?1:.45+Math.random()*.5);
+    [1,2.37,4.1,6.3].forEach((m,k)=>{
+      const o=C.createOscillator(), g=C.createGain(); o.type="sine"; o.frequency.value=f0*m*(1+Math.random()*.01);
+      const a=vol/(k+1.2), dec=.28/(k*0.6+1);
+      g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(a,t+.003); g.gain.exponentialRampToValueAtTime(.0001,t+dec);
+      o.connect(g); g.connect(out); o.start(t); o.stop(t+dec+.02);
+    });
+    // короткий шорох металлического шарика внутри
+    const n=C.createBufferSource(), b=C.createBuffer(1,C.sampleRate*.03,C.sampleRate), d=b.getChannelData(0);
+    for(let i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*(1-i/d.length);
+    const hp=C.createBiquadFilter(); hp.type="highpass"; hp.frequency.value=5000; const ng=C.createGain(); ng.gain.value=.12*vol;
+    n.buffer=b; n.connect(hp); hp.connect(ng); ng.connect(out); n.start(t);
+    t+=.05+Math.random()*.09;
+  }
+}
+function meow(){ try{ const C=audio(); if(!C) return; [0,.38,.76,1.14].forEach(t=>{
   const o=C.createOscillator(), g=C.createGain(); o.type="triangle"; o.connect(g); g.connect(C.destination);
   const s=C.currentTime+t; o.frequency.setValueAtTime(520,s); o.frequency.linearRampToValueAtTime(900,s+.1); o.frequency.linearRampToValueAtTime(420,s+.3);
   g.gain.setValueAtTime(0,s); g.gain.linearRampToValueAtTime(.18,s+.04); g.gain.linearRampToValueAtTime(0,s+.32); o.start(s); o.stop(s+.33); }); }catch(e){} }
@@ -700,7 +726,7 @@ function pawShow(){
   paw.style.transition="none"; paw.classList.remove("show"); void paw.offsetWidth; paw.style.transition="";
   // большие суммы — редкость: 100–200 часто, 500+ ~19%, 1000 ~1%
   prize=100+50*Math.min(18,Math.floor(19*Math.random()**4));
-  paw.classList.add("show"); pawOn=true;
+  paw.classList.add("show"); pawOn=true; jingle();
   pawT=setTimeout(()=>{ paw.classList.remove("show"); pawOn=false; pawLater(); },1000+Math.random()*250);  // ~1,5 сек вместе с выездом
 }
 function pawLater(){ clearTimeout(pawLater.t); pawLater.t=setTimeout(pawShow, 30000+Math.random()*50000); }
