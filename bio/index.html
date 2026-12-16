@@ -143,6 +143,31 @@ footer{text-align:center;font-weight:800;opacity:.55;font-size:13px;margin-top:2
 @keyframes wob{to{transform:translate(-50%,-25%) rotate(12deg) scale(1.1)}}
 .win h2{font-size:30px}
 .win .money{font-size:46px;font-weight:900;color:#2f9a72;margin:6px 0}
+.go{display:block;width:100%;border:none;font:inherit;font-weight:900;font-size:22px;color:#fff;padding:18px 10px;border-radius:24px;cursor:pointer;margin:12px 0 4px;
+  background:linear-gradient(135deg,#ff7eb0,#ff9a8b);box-shadow:0 10px 0 #e0558a55,0 14px 30px #ff8fb866;animation:pulse 1.8s ease-in-out infinite}
+.go small{display:block;font-size:13px;opacity:.9;font-weight:800;margin-top:2px}
+.go:active{transform:translateY(5px);box-shadow:0 5px 0 #e0558a55}
+@keyframes pulse{50%{transform:scale(1.025)}}
+body.fsmode{overflow:hidden}
+.fs{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 8px) 10px calc(env(safe-area-inset-bottom) + 8px);
+  background:linear-gradient(160deg,#ffe3ef 0%,#fff4f8 45%,#f3e8ff 100%);touch-action:none;overscroll-behavior:contain;user-select:none;-webkit-user-select:none}
+.fs[hidden]{display:none}
+.fs-top{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex:none}
+.fs-top button{border:none;background:#fff;width:40px;height:40px;border-radius:50%;font:inherit;font-size:18px;font-weight:900;color:var(--rose);box-shadow:0 3px 10px #e8558a33;cursor:pointer;flex:none}
+.fs-prog{flex:1;height:9px;background:#ffd6e6;border-radius:9px;overflow:hidden}
+.fs-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),#ffb26b);transition:width .3s}
+.fs-top b{font-weight:900;color:var(--rose);min-width:54px;text-align:right}
+.fs-stage{flex:1;min-height:0;display:flex;perspective:1400px}
+.fs-stage .drag{flex:1;display:flex;min-height:0}
+.fs-stage .card{flex:1;height:100%;grid-template-rows:100%}
+.fs-stage .face{min-height:0;height:100%;overflow:hidden}
+.fs-bottom{flex:none}
+.fs-bottom .btns{margin-top:10px;gap:8px}
+.fs-bottom .mark{padding:12px 4px;font-size:15px}
+.fs-bottom .nav{margin-top:8px}
+.qtext .atext{font-size:15px;text-align:left}
+.fs .fc-front{z-index:0 !important}
+.fs-top,.fs-stage,.fs-bottom{position:relative;z-index:1}
 @media(max-width:480px){.face{min-height:400px}.lbl{min-width:100%}.atext{font-size:14.5px}}
 </style>
 </head>
@@ -158,6 +183,7 @@ footer{text-align:center;font-weight:800;opacity:.55;font-size:13px;margin-top:2
   </header>
   <nav class="tabs"><button class="tab on" data-view="cards">📚 Карточки</button><button class="tab" data-view="bank" id="bank">🐱 Копилка<b id="bankSum">0 ₽</b></button></nav>
   <div id="viewCards">
+  <button class="go" id="go">▶️ Начать тест<small>на весь экран, листай как в TikTok</small></button>
 
   <div class="panel">
     <div class="progress"><i class="pk" id="pk"></i><i class="pa" id="pa"></i><i class="pu" id="pu"></i></div>
@@ -249,6 +275,11 @@ footer{text-align:center;font-weight:800;opacity:.55;font-size:13px;margin-top:2
   <footer>сделано с любовью для моей принцессы 💗 · пробел — перевернуть · ← не знаю · ↑ дальше · ↓ знаю · → почти</footer>
 </div>
 
+<div class="fs" id="fs" hidden>
+  <div class="fs-top"><button id="fsClose" aria-label="закрыть">✕</button><div class="fs-prog"><i id="fsBar"></i></div><b id="fsPos"></b></div>
+  <div class="fs-stage" id="fsStage"></div>
+  <div class="fs-bottom" id="fsBottom"></div>
+</div>
 <div id="pawbox"><div id="paw"><img src="img/cat-paw.png" alt=""></div></div>
 <div id="rgift">🎁</div>
 <div class="modal win" id="win"><div class="mbox">
@@ -449,14 +480,15 @@ function show(){
       $("btag").textContent="ответ"; $("bq").innerHTML=""; $("btext").innerHTML=md(a);
     }else{
       $("ftag").textContent=(num?num+" · ":"")+"угадай вопрос по ответу";
-      $("ftext").innerHTML='<div class="atext" style="text-align:left;font-size:15px">'+md(a)+'</div>';
+      $("ftext").innerHTML='<div class="atext">'+md(a)+'</div>';
       $("btag").textContent="это был вопрос"; $("bq").innerHTML=md(q); $("btext").innerHTML="";
     }
-    $("btext").scrollTop=0;
+    $("btext").scrollTop=0; fitAll();
   }, flippedPrev?160:0);
   flippedPrev=false;
   $("fdot").textContent={k:"💚",a:"🧡",u:"❤️"}[st(i)]||"";
   $("pos").textContent=(pos+1)+" / "+queue.length;
+  $("fsPos").textContent=(pos+1)+"/"+queue.length; $("fsBar").style.width=(pos/queue.length*100)+"%";
   startTimer();
 }
 let flippedPrev=false;
@@ -529,7 +561,7 @@ document.querySelectorAll(".chip[data-t]").forEach(c=>c.onclick=()=>{ S.set[c.da
 const setRange=(f,t)=>{ S.set.from=f; S.set.to=t; save(); syncChips(); start(); };
 $("r1").onclick=()=>setRange(1,20); $("r2").onclick=()=>setRange(21,40); $("r3").onclick=()=>setRange(41,60);
 $("from").onchange=$("to").onchange=()=>setRange(+$("from").value,+$("to").value);
-$("start").onclick=()=>{ S.set.order="rand"; if(S.set.side==="qa") S.set.side="mix"; save(); syncChips(); start(); toast("перемешала, удачи солнышко 🍀"); };
+$("start").onclick=()=>{ S.set.order="rand"; if(S.set.side==="qa") S.set.side="mix"; save(); syncChips(); start(); openFs(); toast("перемешала, удачи солнышко 🍀"); };
 $("reset").onclick=()=>{ if(confirm("Сбросить всю статистику?")){ S.stats={}; S.rounds=0; S.total=0; save(); renderStats(); start(); } };
 
 document.querySelectorAll(".mark").forEach(b=>b.onclick=()=>swipeOut(b.dataset.m));
@@ -537,7 +569,39 @@ $("skip").onclick=()=>{ if(queue.length){ flippedPrev=flipped; if(pos+1<queue.le
 $("prev").onclick=()=>{ if(history.length){ flippedPrev=flipped; pos=history.pop(); show(); } };
 $("again").onclick=()=>{ $("modal").classList.remove("show"); start(); };
 $("errs").onclick=()=>{ $("modal").classList.remove("show"); S.set.filter="ua"; S.set.marathon=true; save(); syncChips(); start(); };
+/* ---------- тест на весь экран (как TikTok) ---------- */
+const fsEl=$("fs"), stageEl=document.querySelector(".stage"), navEl=document.querySelector(".nav"), btnsEl=document.querySelector(".btns");
+let fsOn=false;
+function fitFace(face){
+  const els=[...face.querySelectorAll(".qtext,.atext")];
+  els.forEach(e=>e.style.fontSize="");
+  if(!fsOn) return;
+  const base=els.map(e=>parseFloat(getComputedStyle(e).fontSize));
+  for(let k=1;k>=.5 && face.scrollHeight>face.clientHeight+1;k-=.04) els.forEach((e,i)=>e.style.fontSize=(base[i]*k)+"px");
+}
+function fitAll(){ document.querySelectorAll("#card .face").forEach(fitFace); }
+function openFs(){
+  if(fsOn) return; fsOn=true;
+  if(!queue.length) start();
+  $("fsStage").appendChild($("drag")); $("fsBottom").append(btnsEl, navEl);
+  fsEl.hidden=false; document.body.classList.add("fsmode");
+  document.querySelectorAll("body > .fc-front").forEach(c=>fsEl.prepend(c));
+  history.pushState({fs:1},""); show();
+}
+function closeFs(){
+  if(!fsOn) return; fsOn=false;
+  stageEl.appendChild($("drag")); stageEl.parentNode.insertBefore(btnsEl, stageEl.nextElementSibling.nextElementSibling);
+  btnsEl.after(navEl);
+  fsEl.querySelectorAll(".fc-front").forEach(c=>document.body.appendChild(c));
+  fsEl.hidden=true; document.body.classList.remove("fsmode"); fitAll();
+}
+$("go").onclick=openFs;
+$("fsClose").onclick=()=>{ if(history.state&&history.state.fs) history.back(); else closeFs(); };
+addEventListener("popstate",()=>closeFs());
+addEventListener("resize",()=>fitAll());
+
 document.addEventListener("keydown",e=>{
+  if(e.key==="Escape" && fsOn){ $("fsClose").click(); return; }
   if($("modal").classList.contains("show")){ if(e.key==="Enter"){ $("again").click(); } return; }
   if(e.target.tagName==="INPUT" || $("viewCards").hidden) return;
   if(e.code==="Space"){ e.preventDefault(); flip(); }
