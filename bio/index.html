@@ -582,7 +582,7 @@ function openFs(){
   if(!queue.length) start();
   $("fsStage").appendChild($("drag")); $("fsBottom").append(btnsEl, navEl);
   fsEl.hidden=false; document.body.classList.add("fsmode");
-  history.pushState({fs:1},""); show();
+  window.history.pushState({fs:1},""); show();
 }
 function closeFs(){
   if(!fsOn) return; fsOn=false;
@@ -591,7 +591,7 @@ function closeFs(){
   fsEl.hidden=true; document.body.classList.remove("fsmode"); fitAll();
 }
 $("go").onclick=openFs;
-$("fsClose").onclick=()=>{ if(history.state&&history.state.fs) history.back(); else closeFs(); };
+$("fsClose").onclick=()=>{ if(window.history.state&&window.history.state.fs) window.history.back(); else closeFs(); };
 addEventListener("popstate",()=>closeFs());
 addEventListener("resize",()=>fitAll());
 
