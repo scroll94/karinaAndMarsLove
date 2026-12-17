@@ -582,14 +582,12 @@ function openFs(){
   if(!queue.length) start();
   $("fsStage").appendChild($("drag")); $("fsBottom").append(btnsEl, navEl);
   fsEl.hidden=false; document.body.classList.add("fsmode");
-  document.querySelectorAll("body > .fc-front").forEach(c=>fsEl.prepend(c));
   history.pushState({fs:1},""); show();
 }
 function closeFs(){
   if(!fsOn) return; fsOn=false;
   stageEl.appendChild($("drag")); stageEl.parentNode.insertBefore(btnsEl, stageEl.nextElementSibling.nextElementSibling);
   btnsEl.after(navEl);
-  fsEl.querySelectorAll(".fc-front").forEach(c=>document.body.appendChild(c));
   fsEl.hidden=true; document.body.classList.remove("fsmode"); fitAll();
 }
 $("go").onclick=openFs;
@@ -631,7 +629,7 @@ function confetti(){
     const d=18+Math.random()*16; f.style.animationDuration=d+"s"; f.style.animationDelay=(-(n/N)*d - Math.random()*3)+"s";
     const im=new Image(); im.src=cats[n%cats.length]; im.alt=""; im.style.animationDuration=(1.6+Math.random()*1.6)+"s";
     if(front){ f.style.width=(small?48:62)+Math.random()*22+"px"; f.style.animationDuration=(13+Math.random()*9)+"s"; f.style.animationDelay=(-((n-N)/F)*20-Math.random()*4)+"s"; }
-    f.appendChild(im); (front?document.body:b).appendChild(f); }
+    f.appendChild(im); (front?$("fs"):b).appendChild(f); }   // «передние» котики живут только в тесте, позади карточки
   for(let n=0;n<10;n++){ const s=document.createElement("span"); s.textContent=pick(items); s.style.left=Math.random()*100+"%";
     s.style.animationDuration=(12+Math.random()*16)+"s"; s.style.animationDelay=(-Math.random()*20)+"s"; s.style.fontSize=(16+Math.random()*18)+"px"; b.appendChild(s); } })();
 $("greet").textContent = pick(LOVE)+", у тебя всё получится 💗";
@@ -727,7 +725,7 @@ function pawShow(){
   // большие суммы — редкость: 100–200 часто, 500+ ~19%, 1000 ~1%
   prize=100+50*Math.min(18,Math.floor(19*Math.random()**4));
   paw.classList.add("show"); pawOn=true; jingle();
-  pawT=setTimeout(()=>{ paw.classList.remove("show"); pawOn=false; pawLater(); },1000+Math.random()*250);  // ~1,5 сек вместе с выездом
+  pawT=setTimeout(()=>{ paw.classList.remove("show"); pawOn=false; pawLater(); },2300);  // выезд 0,3 сек + висит 2 сек
 }
 function pawLater(){ clearTimeout(pawLater.t); pawLater.t=setTimeout(pawShow, 30000+Math.random()*50000); }
 gift.addEventListener("pointerdown",e=>{ e.preventDefault(); e.stopPropagation(); if(!pawOn) return; pawOn=false; clearTimeout(pawT);
